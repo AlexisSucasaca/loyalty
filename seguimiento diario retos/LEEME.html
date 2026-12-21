@@ -35,41 +35,20 @@ ol li,ul li{margin:3px 0}
 .muted{color:var(--mu);font-size:13px}
 details{margin:8px 0} summary{cursor:pointer;font-weight:600}
 footer{margin-top:40px;color:var(--mu);font-size:12px;border-top:1px solid var(--bd);padding-top:10px}
-</style></head><body><main><div class="nav"><a href="../LEEME_LOYALTY.html">← Índice de Loyalty</a></div><h1>Seguimiento diario de retos</h1><p class="sub">Notebooks que miden cada día el avance de los retos · incluye el análisis de esta carpeta nueva.</p>
+</style></head><body><main><div class="nav"><a href="../PORTAL_LOYALTY.html">← Portal de Loyalty</a></div><h1>Seguimiento diario de retos</h1><p class="sub">Notebooks que miden cada día el avance de los retos · incluye el análisis de esta carpeta nueva.</p>
 <p class="legend muted">Nivel de automatización: <span class="badge b-auto">Automático</span> corre solo, no se toca · <span class="badge b-param">Cambiar 1–2 parámetros</span> se cambia el mes u otro parámetro y se corre · <span class="badge b-man">Manual / revisar</span> hay valores fijos o pasos a mano · <span class="badge b-hist">Análisis puntual</span> análisis de una vez · <span class="badge b-hist">Histórico: no se corre</span></p>
 <div class="lead">Cada mañana se mide con el sell out <b>qué clientes ya cumplieron su reto</b> y se dejan los Excel para Comercial.
 Se corre <b>un solo notebook</b>, <code>EJECUTAR_SEGUIMIENTOS_DIARIOS.ipynb</code>, que ejecuta los 6 seguimientos en orden y al final muestra
 una tabla OK / ERROR / SIN ARCHIVOS / NO APLICA. El mes que se sigue cambia solo: <b>del día 1 al 5 el mes anterior; desde el día 6 el mes nuevo</b>
 (<code>mes_reto.py</code>). El detalle operativo está en <code>README.md</code> e <code>inputs/LEEME.md</code>.</div>
 
-<h2>Análisis: esta carpeta es nueva</h2>
-<div class="box bad"><h3>Es una copia; la que se corre todos los días es otra</h3>
-<ul>
-<li>Esta carpeta se copió el <b>16/12 entre las 14:10 y 14:22</b> desde <code>OneDrive - Grupo Alicorp\Documentos\trabajos\amenidades\loyalty\seguimiento diario retos</code>.</li>
-<li><b>El código es idéntico</b> (lo comparé celda por celda): los 7 notebooks tienen el mismo código, y <code>mes_reto.py</code>, <code>armar_plantilla_insuma.py</code> y <code>README.md</code> son iguales byte a byte. Solo cambia que aquí los notebooks no traen resultados guardados.</li>
-<li><b>El orquestador se sigue corriendo en la carpeta original</b>: allí hay corridas en <code>Ejecuciones\</code> hasta el <b>17/12 a las 09:43</b>. Aquí <code>Ejecuciones\</code> está vacía: <b>nunca se ha corrido desde esta copia</b>.</li>
-</ul></div>
-
-<table><tr><th>Qué tiene</th><th>Original (Documentos\…\loyalty)</th><th>Esta copia (Analytics\…\Loyalty)</th></tr>
-<tr><td>Notebooks, <code>mes_reto.py</code>, README</td><td>Sí</td><td>Sí, mismo código</td></tr>
-<tr><td><code>inputs\</code> de oct, nov y dic</td><td>Sí</td><td>Sí</td></tr>
-<tr><td><code>Salidas\2026-10</code>, <code>2026-11</code>, <code>2026-12</code></td><td>Sí</td><td><b>No</b> (solo <code>Salidas\categorias</code> con los archivos del 15 y 16/12)</td></tr>
-<tr><td><code>Ejecuciones\</code> (copias de cada corrida)</td><td>Sí, hasta hoy</td><td>Vacía</td></tr>
-<tr><td><code>backups\</code> (el README la cita)</td><td>Sí</td><td><b>No existe</b></td></tr>
-<tr><td><code>archivo\</code></td><td>Completo</td><td>Solo <code>notebooks_fuera_de_uso\</code> (faltan <code>salidas_antiguas</code>, reportes, scripts viejos)</td></tr></table>
-
-<div class="box good"><h3>¿Funcionaría si se corre desde aquí?</h3>
-En principio sí: todas las rutas son relativas a la carpeta salvo <code>CARPETA_IRIS</code> (en <code>mes_reto.py</code>), y esa carpeta existe en este equipo
-con sus tres <code>Outputs Seguimiento</code> (Ticket Día a Día, Ticket Insuma y Categorías). No lo ejecuté para probarlo.</div>
-
-<div class="box warn"><h3>Riesgos de tener dos copias</h3>
-<ol>
-<li><b>Se pueden separar.</b> Un cambio hecho en una no llega a la otra. Hoy son iguales; desde la próxima edición dejarán de serlo.</li>
-<li><b>Se pisan en la carpeta de Iris.</b> Ticket Día a Día, Ticket Insuma y Categorías guardan en la misma carpeta compartida desde cualquiera de las dos. Si se corren las dos el mismo día, el Excel de ese día se sobrescribe.</li>
-<li><b>El historial queda partido.</b> Surtido, Aceites y Vendedores guardan en <code>Salidas\</code> de la carpeta desde la que se corren. Si se cambia a esta, octubre a diciembre quedan en la otra.</li>
-<li><b>El comparativo de Categorías.</b> “vs. la corrida anterior” lee el último <code>Actualizacion_retos_insumaa*.xlsx</code> de <code>Salidas\categorias</code>. Aquí el último es del 16/12; si se pasa a correr desde aquí, conviene copiar antes el más reciente del original.</li>
-</ol>
-<b>Recomendación:</b> decidir cuál es la oficial. Si es esta, copiar <code>Salidas\</code> (al menos <code>2026-12</code> y <code>categorias</code>) y dejar de correr la otra; si no, borrar esta copia para que nadie la use por error.</div>
+<div class="box good"><h3>Esta es la carpeta oficial desde el 21/12/2026</h3>
+<ul><li>Hasta el 21/12 el seguimiento se corría desde <code>OneDrive - Grupo Alicorp\Documentos\trabajos\amenidades\loyalty\seguimiento diario retos</code>.
+El código de las dos carpetas era idéntico (comparado celda por celda el 21/12).</li>
+<li>El 21/12 se copiaron aquí <code>Salidas\categorias</code> (para el comparativo “vs. la corrida anterior”) y <code>Salidas\2026-12</code>. Octubre y noviembre,
+<code>backups\</code> y <code>Ejecuciones\</code> anteriores siguen en la carpeta de Documentos.</li>
+<li><b>Ya no correr la de Documentos</b>: las dos guardan en la misma carpeta de Iris y se pisarían.</li>
+<li>También se puede correr desde el orquestador general: <code>orquestador/EJECUTAR_LOYALTY.ipynb</code> con <code>CORRER = ["seguimiento_diario"]</code>.</li></ul></div>
 
 <h2>Lo que NO está automatizado (fechas fijas en el código)</h2>
 <table><tr><th>Dónde</th><th>Valor fijo hoy</th><th>Qué pasa si no se cambia</th><th>Qué hacer</th></tr>
@@ -129,4 +108,4 @@ hay que copiarlos a la raíz y volver a agregarlos en <code>NOTEBOOKS</code> y <
 <ul><li>La carpeta de Iris sincronizada en su OneDrive (o <code>LOYALTY_IRIS</code>).</li>
 <li>Acceso a BigQuery (<code>gcloud auth application-default login</code>) y al proyecto <code>acpe-dev-uc-sandbox-aa</code>.</li>
 <li>Python con pandas, numpy, openpyxl, google-cloud-bigquery, pandas-gbq y jupyter_client.</li></ul>
-<footer>Generado el 17/12/2026 a partir del código de los notebooks (no de sus resultados). Si cambias un notebook, actualiza esta página.</footer></main></body></html>
+<footer>Generado el 21/12/2026 a partir del código de los notebooks (no de sus resultados). Si cambias un notebook, actualiza esta página.</footer></main></body></html>

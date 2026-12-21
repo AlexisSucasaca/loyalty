@@ -1,0 +1,33 @@
+# Loyalty: librerias que usan los notebooks y el orquestador.
+# Versiones con las que se corre hoy (Python 3.11.3, Windows). Instalar: pip install -r requirements.txt
+# Reto Ticket e Impulso tiene su propio requirements.txt (Python 3.12) en su carpeta.
+
+# Datos y BigQuery
+pandas==2.3.3
+numpy==1.26.4
+openpyxl==3.1.5
+pyarrow==23.0.1
+python-dateutil==2.9.0.post0
+google-cloud-bigquery==3.40.0
+google-cloud-bigquery-storage==2.39.0
+db-dtypes==1.5.0
+pandas-gbq==0.33.0
+
+# Modelos y estadistica
+scikit-learn==1.8.0
+lightgbm==4.7.0
+xgboost==3.2.0              # solo Reto Ticket 5_version_3_DEX
+scipy==1.17.1
+
+# Graficos y presentaciones
+matplotlib==3.10.8
+seaborn==0.13.2
+python-pptx==1.0.2          # build_ppt_diadia_huancayo_frec2a6.py
+pywin32==312                # medicion insuma: arma la hoja Resumen en Excel (solo Windows)
+
+# Orquestadores (corren cada notebook en su kernel)
+jupyter_client==8.8.0
+ipykernel==7.1.0
+
+# Repositorio: los notebooks suben sin resultados
+nbstripout==0.9.2
