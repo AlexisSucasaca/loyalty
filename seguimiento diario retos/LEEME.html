@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seguimiento diario de retos</title><style>
+:root{--tx:#1f2328;--mu:#59636e;--bd:#d8dee4;--bg:#f6f8fa;--ac:#0b5cad;
+--ok:#1a7f37;--okb:#dafbe1;--in:#0b5cad;--inb:#ddf4ff;--wa:#9a6700;--wab:#fff8c5;--er:#cf222e;--erb:#ffebe9;--gr:#59636e;--grb:#eaeef2}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--tx);background:#fff}
+main{max-width:1120px;margin:0 auto;padding:28px 24px 60px}
+a{color:var(--ac)}
+h1{font-size:28px;margin:6px 0 4px}
+h2{font-size:21px;margin:34px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--bd)}
+h3{font-size:17px;margin:0 0 6px}
+.sub{color:var(--mu);margin:0 0 18px}
+.nav{font-size:13px;color:var(--mu)}
+.lead{font-size:16px;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:14px 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.card{border:1px solid var(--bd);border-radius:10px;padding:14px 16px;background:#fff}
+.nb{border:1px solid var(--bd);border-radius:10px;padding:14px 16px;margin:12px 0;background:#fff}
+.nb .path{font-family:Consolas,monospace;font-size:13px;color:var(--mu);word-break:break-all}
+.nb dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:10px 0 0}
+.nb dt{font-weight:600;color:var(--mu);font-size:13px;padding-top:1px}
+.nb dd{margin:0}
+.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.b-auto{background:var(--okb);color:var(--ok)} .b-param{background:var(--inb);color:var(--in)}
+.b-man{background:var(--wab);color:var(--wa)} .b-hist{background:var(--grb);color:var(--gr)} .b-err{background:var(--erb);color:var(--er)}
+code{font-family:Consolas,monospace;font-size:13px;background:var(--bg);border:1px solid var(--bd);border-radius:5px;padding:0 4px}
+pre{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;overflow:auto;font-size:13px;line-height:1.45}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg);font-weight:600}
+.box{border-radius:10px;padding:12px 16px;margin:12px 0;border:1px solid}
+.warn{background:var(--wab);border-color:#eac54f} .info{background:var(--inb);border-color:#80ccff} .bad{background:var(--erb);border-color:#ff8182} .good{background:var(--okb);border-color:#4ac26b}
+.box h3{margin-bottom:4px}
+ol li,ul li{margin:3px 0}
+.legend span{margin-right:10px}
+.muted{color:var(--mu);font-size:13px}
+details{margin:8px 0} summary{cursor:pointer;font-weight:600}
+footer{margin-top:40px;color:var(--mu);font-size:12px;border-top:1px solid var(--bd);padding-top:10px}
+</style></head><body><main><div class="nav"><a href="../LEEME_LOYALTY.html">← Índice de Loyalty</a></div><h1>Seguimiento diario de retos</h1><p class="sub">Notebooks que miden cada día el avance de los retos · incluye el análisis de esta carpeta nueva.</p>
+<p class="legend muted">Nivel de automatización: <span class="badge b-auto">Automático</span> corre solo, no se toca · <span class="badge b-param">Cambiar 1–2 parámetros</span> se cambia el mes u otro parámetro y se corre · <span class="badge b-man">Manual / revisar</span> hay valores fijos o pasos a mano · <span class="badge b-hist">Análisis puntual</span> análisis de una vez · <span class="badge b-hist">Histórico: no se corre</span></p>
+<div class="lead">Cada mañana se mide con el sell out <b>qué clientes ya cumplieron su reto</b> y se dejan los Excel para Comercial.
+Se corre <b>un solo notebook</b>, <code>EJECUTAR_SEGUIMIENTOS_DIARIOS.ipynb</code>, que ejecuta los 6 seguimientos en orden y al final muestra
+una tabla OK / ERROR / SIN ARCHIVOS / NO APLICA. El mes que se sigue cambia solo: <b>del día 1 al 5 el mes anterior; desde el día 6 el mes nuevo</b>
+(<code>mes_reto.py</code>). El detalle operativo está en <code>README.md</code> e <code>inputs/LEEME.md</code>.</div>
+
+<h2>Análisis: esta carpeta es nueva</h2>
+<div class="box bad"><h3>Es una copia; la que se corre todos los días es otra</h3>
+<ul>
+<li>Esta carpeta se copió el <b>16/12 entre las 14:10 y 14:22</b> desde <code>OneDrive - Grupo Alicorp\Documentos\trabajos\amenidades\loyalty\seguimiento diario retos</code>.</li>
+<li><b>El código es idéntico</b> (lo comparé celda por celda): los 7 notebooks tienen el mismo código, y <code>mes_reto.py</code>, <code>armar_plantilla_insuma.py</code> y <code>README.md</code> son iguales byte a byte. Solo cambia que aquí los notebooks no traen resultados guardados.</li>
+<li><b>El orquestador se sigue corriendo en la carpeta original</b>: allí hay corridas en <code>Ejecuciones\</code> hasta el <b>17/12 a las 09:43</b>. Aquí <code>Ejecuciones\</code> está vacía: <b>nunca se ha corrido desde esta copia</b>.</li>
+</ul></div>
+
+<table><tr><th>Qué tiene</th><th>Original (Documentos\…\loyalty)</th><th>Esta copia (Analytics\…\Loyalty)</th></tr>
+<tr><td>Notebooks, <code>mes_reto.py</code>, README</td><td>Sí</td><td>Sí, mismo código</td></tr>
+<tr><td><code>inputs\</code> de oct, nov y dic</td><td>Sí</td><td>Sí</td></tr>
+<tr><td><code>Salidas\2026-10</code>, <code>2026-11</code>, <code>2026-12</code></td><td>Sí</td><td><b>No</b> (solo <code>Salidas\categorias</code> con los archivos del 15 y 16/12)</td></tr>
+<tr><td><code>Ejecuciones\</code> (copias de cada corrida)</td><td>Sí, hasta hoy</td><td>Vacía</td></tr>
+<tr><td><code>backups\</code> (el README la cita)</td><td>Sí</td><td><b>No existe</b></td></tr>
+<tr><td><code>archivo\</code></td><td>Completo</td><td>Solo <code>notebooks_fuera_de_uso\</code> (faltan <code>salidas_antiguas</code>, reportes, scripts viejos)</td></tr></table>
+
+<div class="box good"><h3>¿Funcionaría si se corre desde aquí?</h3>
+En principio sí: todas las rutas son relativas a la carpeta salvo <code>CARPETA_IRIS</code> (en <code>mes_reto.py</code>), y esa carpeta existe en este equipo
+con sus tres <code>Outputs Seguimiento</code> (Ticket Día a Día, Ticket Insuma y Categorías). No lo ejecuté para probarlo.</div>
+
+<div class="box warn"><h3>Riesgos de tener dos copias</h3>
+<ol>
+<li><b>Se pueden separar.</b> Un cambio hecho en una no llega a la otra. Hoy son iguales; desde la próxima edición dejarán de serlo.</li>
+<li><b>Se pisan en la carpeta de Iris.</b> Ticket Día a Día, Ticket Insuma y Categorías guardan en la misma carpeta compartida desde cualquiera de las dos. Si se corren las dos el mismo día, el Excel de ese día se sobrescribe.</li>
+<li><b>El historial queda partido.</b> Surtido, Aceites y Vendedores guardan en <code>Salidas\</code> de la carpeta desde la que se corren. Si se cambia a esta, octubre a diciembre quedan en la otra.</li>
+<li><b>El comparativo de Categorías.</b> “vs. la corrida anterior” lee el último <code>Actualizacion_retos_insumaa*.xlsx</code> de <code>Salidas\categorias</code>. Aquí el último es del 16/12; si se pasa a correr desde aquí, conviene copiar antes el más reciente del original.</li>
+</ol>
+<b>Recomendación:</b> decidir cuál es la oficial. Si es esta, copiar <code>Salidas\</code> (al menos <code>2026-12</code> y <code>categorias</code>) y dejar de correr la otra; si no, borrar esta copia para que nadie la use por error.</div>
+
+<h2>Lo que NO está automatizado (fechas fijas en el código)</h2>
+<table><tr><th>Dónde</th><th>Valor fijo hoy</th><th>Qué pasa si no se cambia</th><th>Qué hacer</th></tr>
+<tr><td><code>SEGUIMIENTO_RETO_TICKET_DEX</code>, celda de configuración</td><td><code>PERIODO_SEGMENTACION = "2026-09-01"</code></td><td>El segmento de cada cliente sale de septiembre.</td><td>Actualizar al último periodo publicado de <code>cr_segmentacion</code> (o volverlo automático).</td></tr>
+<tr><td><code>Seguimiento_Categorias_actualizado (2)</code>, celda 5 (query de segmentación)</td><td><code>WHERE periodo = '2026-09-01'</code></td><td>Igual: segmentos de septiembre.</td><td>Igual que arriba. Este notebook no tiene celda de configuración: es un script de 32 celdas.</td></tr>
+<tr><td><code>armar_plantilla_insuma.py</code></td><td><code>MES = "2026-12"</code>, <code>BASE_MES = "2026-11"</code>, <code>MES_TEXTO = "diciembre"</code></td><td>Arma otra vez la plantilla de diciembre.</td><td>Cada mes: <code>"2027-01"</code>, <code>"2026-12"</code>, <code>"enero"</code>. Revisar también las listas de SKU de cada reto (<code>RETOS</code>).</td></tr>
+<tr><td><code>MedicionRetoSurtido</code></td><td><code>TABLAS_SURTIDO_CIA_CONGELADAS = {"2026-11": …_RECUPERADA}</code></td><td>Si reescriben <code>surtido_ideal_cia</code> con la foto del mes nuevo mientras se cierra el anterior, salen alertas falsas (pasó en diciembre).</td><td>Antes de fin de mes, guardar una copia de la tabla de diciembre y agregarla: <code>"2026-12": "&lt;tabla copia&gt;"</code>.</td></tr>
+<tr><td>Surtido, Aceites, Ticket escalas</td><td>Reglas por fecha (<code>MES_HOY &gt;= "2026-12"</code>, etc.) para reconocer el formato del Excel de Comercial</td><td>Si en enero Comercial manda otro formato, el notebook se detiene o no encuentra columnas.</td><td>Revisar el Excel nuevo antes del día 6 y adaptar.</td></tr>
+<tr><td><code>EJECUTAR_SEGUIMIENTOS_DIARIOS</code></td><td><code>MESES_VALIDOS</code>, <code>OMITIR</code></td><td>—</td><td>Solo cuando un reto empieza o termina.</td></tr></table>
+
+<div class="box info"><h3>Detalles de orden en el código y el README</h3>
+<ul><li>El README dice “Actualizado el 10/12/2026”, pero ya incluye cambios del 14 y del 16/12.</li>
+<li><code>mes_reto.py</code> tiene <code>archivar_anteriores()</code> y <code>carpeta_detalle()</code> (dejar solo el último Excel en <code>Salidas\&lt;mes&gt;\</code> y mover el resto a <code>detalle\&lt;fecha&gt;\</code>), pero <b>ningún notebook las llama</b>. Lo que hacen los notebooks es lo que describe el README: <code>Salidas\&lt;mes&gt;\&lt;CIUDAD&gt;\</code>.</li>
+<li>Las tres DEX del Ticket escalas se leen de <code>Copia de Objetivos_3DEX_Dic2026.xlsx</code>; el notebook lo encuentra por la parte <code>Objetivos_3DEX</code> del nombre.</li></ul></div>
+
+<h2>Rutina</h2>
+<table><tr><th>Cuándo</th><th>Qué hacer</th></tr>
+<tr><td><b>Cada día</b></td><td>Abrir <code>EJECUTAR_SEGUIMIENTOS_DIARIOS.ipynb</code> → correr todo (15–30 min) → revisar la tabla final y los avisos <code>[!]</code> → enviar los Excel a Comercial (el de vendedores de Huancayo va aparte, a Ventas).</td></tr>
+<tr><td><b>Antes del día 6 de cada mes</b></td><td>
+<ol><li>Crear <code>inputs\diadia\AAAA-MM\</code> e <code>inputs\insuma\AAAA-MM\</code> y dejar los Excel de Comercial (nombres en <code>inputs\LEEME.md</code>).</li>
+<li>Cambiar <code>MES</code>, <code>BASE_MES</code> y <code>MES_TEXTO</code> en <code>armar_plantilla_insuma.py</code> y correrlo (deja <code>PlatntillaRetos_&lt;mes&gt;.xlsx</code> y <code>_mapeo_skus_retos.csv</code>).</li>
+<li>Guardar copia de <code>surtido_ideal_cia</code> del mes que termina y agregarla a <code>TABLAS_SURTIDO_CIA_CONGELADAS</code>.</li>
+<li>Revisar <code>PERIODO_SEGMENTACION</code> (Ticket Insuma) y el periodo de la celda 5 de Categorías.</li>
+<li>Ajustar <code>MESES_VALIDOS</code> / <code>OMITIR</code> si algún reto empieza o termina.</li>
+<li>Subir la plantilla a BigQuery con <code>looker_categorias\00_subir_plantilla_a_bigquery.ipynb</code> (si se usa el Looker).</li></ol></td></tr>
+<tr><td><b>Para repetir un mes</b></td><td><code>MES_FORZADO = "AAAA-MM"</code> en <code>mes_reto.py</code>, correr y volver a <code>None</code>.</td></tr></table>
+
+<h2>Notebooks y scripts</h2>
+<div class="nb"><h3>Orquestador<span class="badge b-auto">Automático</span></h3><div class="path">EJECUTAR_SEGUIMIENTOS_DIARIOS.ipynb</div>
+<dl><dt>Qué hace</dt><dd>Corre los 6 seguimientos, cada uno en su propio kernel, guarda una copia ejecutada en <code>Ejecuciones\&lt;fecha_hora&gt;\</code> y cuenta cuántos Excel nuevos dejó cada uno. Si uno falla, sigue con el siguiente. Orden: surtido → conservas_aceites → ticket_escalas → ticket_dex → categorias → vendedor_huancayo (los dos primeros no se cambian de orden: Aceites agrega su hoja al combinado que crea Surtido).</dd><dt>Entradas</dt><dd>Los 6 notebooks · <code>mes_reto.py</code>.</dd><dt>Salidas</dt><dd>Tabla resumen · <code>Ejecuciones\&lt;fecha_hora&gt;\</code>.</dd>
+<dt>Qué está automatizado</dt><dd>Todo: mes, orden, reintentos de kernel (<code>ESPERA_KERNEL</code> 300 s, <code>INTENTOS_KERNEL</code> 2).</dd><dt>Qué cambiar</dt><dd>Nada a diario. <code>OMITIR = ["clave", …]</code> para saltar uno; <code>MESES_VALIDOS</code> si un reto empieza o termina; <code>NOTEBOOKS</code> para agregar uno.</dd></dl></div><div class="nb"><h3>Regla del mes e inputs<span class="badge b-auto">Automático</span></h3><div class="path">mes_reto.py</div>
+<dl><dt>Qué hace</dt><dd>Define qué mes se sigue hoy (<code>DIA_CAMBIO_MES = 6</code>), busca cada Excel en <code>inputs\&lt;canal&gt;\&lt;mes&gt;\</code> por una parte del nombre (si falta o hay dos, se detiene) y arma la ruta de la carpeta de Iris.</dd><dt>Entradas</dt><dd>—</dd><dt>Salidas</dt><dd>—</dd>
+<dt>Qué está automatizado</dt><dd>Mes del reto y búsqueda de inputs para todos los notebooks.</dd><dt>Qué cambiar</dt><dd><code>MES_FORZADO</code> para repetir un mes. <code>CARPETA_IRIS</code> (o la variable de entorno <code>LOYALTY_IRIS</code>) si la carpeta de Iris está en otra ruta.</dd></dl></div><div class="nb"><h3>Surtido (Imperdonables y Estratégicos)<span class="badge b-man">Manual / revisar</span></h3><div class="path">MedicionRetoSurtido.ipynb</div>
+<dl><dt>Qué hace</dt><dd>Cada cliente tiene su lista de productos (imperdonables y estratégicos) y una meta de productos distintos. Cumple si compra por Día a Día al menos su meta de productos distintos de su lista. Crea el Excel combinado <code>RETOS_DIADIA_&lt;ciudad&gt;</code>.</dd><dt>Entradas</dt><dd>Dic: <code>Objetivos_3DEX</code> (metas) + <code>skus_a_pedir</code> (listas). Hasta nov: plantilla Cliente-Perfecto / Plantilla DD PUNTOS + <code>recomendaciones_sku_surtido_ideal</code> + adicionales. BigQuery: <code>cr_venta_sell_out_actual</code>, <code>surtido_ideal_cia</code>, <code>s4_material_fert_hawa</code>.</dd><dt>Salidas</dt><dd><code>Salidas\&lt;mes&gt;\RETO_SURTIDO_FINAL-&lt;dd-mm-aa&gt;.xlsx</code> y por ciudad en <code>Salidas\&lt;mes&gt;\&lt;CIUDAD&gt;\</code> (+ combinado <code>RETOS_DIADIA_&lt;CIUDAD&gt;</code>).</dd>
+<dt>Qué está automatizado</dt><dd>Mes, fechas, elección del formato de entrada según el mes, devoluciones, ciudad por DEX.</dd><dt>Qué cambiar</dt><dd><code>TABLAS_SURTIDO_CIA_CONGELADAS</code> cada mes (ver arriba). <code>CIUDAD_POR_DEX</code> si aparece una DEX nueva. Si cambia el formato del Excel de Comercial, adaptar las reglas por fecha.</dd></dl></div><div class="nb"><h3>Conservas y Aceites (Aceites core)<span class="badge b-param">Cambiar 1–2 parámetros</span></h3><div class="path">MedicionRetoConservasAceites.ipynb</div>
+<dl><dt>Qué hace</dt><dd>Soles comprados (con IGV) de las marcas del reto (Aceites: Capri, Cil, Cocinero, Primor) contra la meta de cada cliente. Agrega su hoja al combinado <code>RETOS_DIADIA_&lt;ciudad&gt;</code>.</dd><dt>Entradas</dt><dd>Dic: <code>Objetivos_3DEX</code> (columna <code>Aceites core: meta de compra (S/)</code>, hojas Huancayo y Cajamarca). Nov: <code>Reto_Aceites</code>. BigQuery: <code>cr_venta_sell_out_actual</code>.</dd><dt>Salidas</dt><dd><code>Salidas\&lt;mes&gt;\SEGUIMIENTO_RETO_CONSERVAS_ACEITES-&lt;fecha&gt;.xlsx</code> y <code>RETO_CONSERVAS_ACEITES_FINAL_&lt;CIUDAD&gt;</code>. Los puntos se calculan para controles pero <b>no se exportan</b>.</dd>
+<dt>Qué está automatizado</dt><dd>Mes, fechas, archivo de entrada (según el nombre), verificación de que categoría y marcas existan en sell out.</dd><dt>Qué cambiar</dt><dd>Si cambian las marcas o la columna de meta: <code>RETOS</code>, <code>COLUMNAS_META</code>. Pendiente confirmar con Comercial qué es “Aceites core”.</dd></dl></div><div class="nb"><h3>Ticket Día a Día · dos escalas<span class="badge b-auto">Automático</span></h3><div class="path">SEGUIMIENTO_RETO_TICKET_ESCALAS.ipynb</div>
+<dl><dt>Qué hace</dt><dd>Venta del mes (Día a Día, CP1/CP2, con IGV) de cada cliente contra su escala 1 y su escala 2; cuánto le falta. Un Excel por DEX (MBA Huancayo, Rodríguez, Minali).</dd><dt>Entradas</dt><dd>Base del mes: el Excel con <code>cod_cliente_dex, dex, escala 1, escala 2</code> (nov) o el de una hoja por ciudad con <code>Ticket escala 1/2 (S/)</code> (dic). Opcional: plantilla Cliente-Perfecto. BigQuery: sell out y <code>cr_cliente_dex</code>.</dd><dt>Salidas</dt><dd>Carpeta de Iris: <code>Retos 2026 DiaDia puntos\Reto ticket\Reto Ticket\Outputs Seguimiento\&lt;DEX&gt;\&lt;mes&gt;\</code>.</dd>
+<dt>Qué está automatizado</dt><dd><code>MES_RETO = "auto"</code>, reconoce el formato de la base por sus columnas.</dd><dt>Qué cambiar</dt><dd><code>DEX_POR_HOJA</code> si hay hojas nuevas; <code>DEX_A_PROCESAR</code> para correr solo algunas DEX.</dd></dl></div><div class="nb"><h3>Ticket Insuma (por DEX)<span class="badge b-man">Manual / revisar</span></h3><div class="path">SEGUIMIENTO_RETO_TICKET_DEX.ipynb</div>
+<dl><dt>Qué hace</dt><dd>Avance de cada cliente Insuma contra su objetivo en soles del mes (con IGV). Una hoja de resultados por DEX (FUERZADEX y MBADEX).</dd><dt>Entradas</dt><dd><code>inputs\insuma\&lt;mes&gt;\</code>: <code>Retos Insuma Puntos</code> (hoja <code>Retos Ticket</code>) o <code>IDS inscritos</code>. BigQuery: sell out y <code>cr_segmentacion</code>.</dd><dt>Salidas</dt><dd>Carpeta de Iris: <code>Reto 2026 Insuma Puntos\1- Automatizacion Insuma\Reto_ticket\Outputs Seguimiento\&lt;DEX&gt;\&lt;mes&gt;\</code>.</dd>
+<dt>Qué está automatizado</dt><dd><code>MES_RETO = "auto"</code>; separa las DEX solo.</dd><dt>Qué cambiar</dt><dd><b><code>PERIODO_SEGMENTACION = "2026-09-01"</code> está fijo</b>: actualizarlo. <code>HOJAS_A_PROCESAR</code> para limitar.</dd></dl></div><div class="nb"><h3>Categorías Insuma<span class="badge b-man">Manual / revisar</span></h3><div class="path">Seguimiento_Categorias_actualizado (2).ipynb</div>
+<dl><dt>Qué hace</dt><dd>Cumplimiento de los retos por categoría o SKU de Insuma (tipologías E1 a E4) y su efectividad, con comparativo contra la corrida anterior.</dd><dt>Entradas</dt><dd><code>inputs\insuma\&lt;mes&gt;\PlatntillaRetos_&lt;mes&gt;.xlsx</code> (hoja <code>CategoriaMES_ACTUAL</code>) · BigQuery: <code>s4_material_fert_hawa</code>, <code>cr_segmentacion</code>, sell out.</dd><dt>Salidas</dt><dd>Carpeta de Iris <code>…\Reto _categoria\Outputs Seguimiento\&lt;mes&gt;\</code>: <code>Actualizacion_retos_insumaa&lt;fecha&gt;.xlsx</code> y <code>Efectividad_retos_insuma&lt;fecha&gt;.xlsx</code>; copia del detalle en <code>Salidas\categorias\</code>.</dd>
+<dt>Qué está automatizado</dt><dd>La plantilla del mes se encuentra sola; el mes de resultados sale de su <code>Fecha_inicio</code>.</dd><dt>Qué cambiar</dt><dd><b>Periodo de segmentación fijo (<code>'2026-09-01'</code>, celda 5)</b>. No tiene celda de configuración: cualquier cambio es dentro del código.</dd></dl></div><div class="nb"><h3>Retos por vendedor · Huancayo<span class="badge b-auto">Automático</span></h3><div class="path">SEGUIMIENTO_RETOS_VENDEDOR_HUANCAYO.ipynb</div>
+<dl><dt>Qué hace</dt><dd>Avance por vendedor (30 vendedores de Huancayo) en Cuota (ticket), Impulso (Cereales, Galletas, Inka Chips), Imperdonables, Estratégicos y Aceites core. Se envía aparte a Ventas.</dd><dt>Entradas</dt><dd><code>inputs\diadia\&lt;mes&gt;\</code>: <code>…por_vendedor.xlsx</code> (hoja <code>Detalle clientes</code>) y <code>skus_a_pedir…xlsx</code>. BigQuery: sell out y materiales.</dd><dt>Salidas</dt><dd><code>Salidas\&lt;mes&gt;\HUANCAYO\SEGUIMIENTO_VENDEDORES_HUANCAYO-&lt;fecha&gt;.xlsx</code> (RESUMEN, DETALLE, PARAMETROS).</dd>
+<dt>Qué está automatizado</dt><dd><code>MES_RETO = "auto"</code>; archivos por patrón del nombre.</dd><dt>Qué cambiar</dt><dd>Si cambian los retos de Huancayo: <code>IMPULSO_CATEGORIAS</code>, <code>IMPULSO_MARCAS</code>, <code>ACEITES_MARCAS</code>, <code>MAPA_COLUMNAS</code>.</dd></dl></div><div class="nb"><h3>Armar plantilla de Categorías Insuma<span class="badge b-man">Manual / revisar</span></h3><div class="path">armar_plantilla_insuma.py</div>
+<dl><dt>Qué hace</dt><dd>Arma la plantilla de retos por categoría del mes a partir de la hoja <code>Retos Mix</code> del libro <code>Retos Insuma Puntos</code> de Comercial, heredando los SKU de la plantilla del mes anterior.</dd><dt>Entradas</dt><dd><code>inputs\insuma\&lt;MES&gt;\…Retos Insuma Puntos…xlsx</code> · plantilla de <code>BASE_MES</code> · <code>s4_material_fert_hawa</code>.</dd><dt>Salidas</dt><dd><code>inputs\insuma\&lt;MES&gt;\PlatntillaRetos_&lt;mes&gt;.xlsx</code> y <code>_mapeo_skus_retos.csv</code> (para revisar los SKU).</dd>
+<dt>Qué está automatizado</dt><dd>—</dd><dt>Qué cambiar</dt><dd><b><code>MES</code>, <code>BASE_MES</code>, <code>MES_TEXTO</code> fijos</b>: cambiarlos cada mes. Revisar las listas de SKU (<code>RETOS</code>, <code>LIMPIA_TODO_4_2L</code>, <code>LAVAVAJILLAS</code>…).</dd></dl></div><div class="nb"><h3>Looker de Categorías<span class="badge b-param">Cambiar 1–2 parámetros</span></h3><div class="path">looker_categorias/00_subir_plantilla_a_bigquery.ipynb + consulta_diaria.sql</div>
+<dl><dt>Qué hace</dt><dd>Sube la plantilla del mes a <code>acpe-dev-uc-sandbox-aa.loyalty_retos_categorias.stg_plantilla_retos</code> (histórico: reemplaza solo ese mes). El resto lo hace <code>consulta_diaria.sql</code> como consulta programada.</dd><dt>Entradas</dt><dd>La misma plantilla de Categorías.</dd><dt>Salidas</dt><dd>Tabla en BigQuery para el tablero de Looker.</dd>
+<dt>Qué está automatizado</dt><dd><code>MES</code> = último mes con plantilla.</dd><dt>Qué cambiar</dt><dd>Subirla una vez al mes. Pendiente (según README): subir la plantilla de octubre y programar <code>consulta_diaria.sql</code>.</dd></dl></div>
+
+<h2>Ya no corren</h2>
+<p>En <code>archivo\notebooks_fuera_de_uso\</code>: <code>MedicionRetoMixTicket</code> (Aceites Primor, hasta octubre),
+<code>SEGUIMIENTO_RETO_TICKET_TODAS_CIUDADES</code> (hasta octubre) y <code>MedicionRetoMixAlacena</code> (hasta noviembre). Para repetir esos meses
+hay que copiarlos a la raíz y volver a agregarlos en <code>NOTEBOOKS</code> y <code>MESES_VALIDOS</code> del orquestador.</p>
+
+<h2>Necesario para correrlo (otro usuario u otro equipo)</h2>
+<ul><li>La carpeta de Iris sincronizada en su OneDrive (o <code>LOYALTY_IRIS</code>).</li>
+<li>Acceso a BigQuery (<code>gcloud auth application-default login</code>) y al proyecto <code>acpe-dev-uc-sandbox-aa</code>.</li>
+<li>Python con pandas, numpy, openpyxl, google-cloud-bigquery, pandas-gbq y jupyter_client.</li></ul>
+<footer>Generado el 17/12/2026 a partir del código de los notebooks (no de sus resultados). Si cambias un notebook, actualiza esta página.</footer></main></body></html>

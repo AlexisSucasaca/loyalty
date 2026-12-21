@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loyalty 2026 · mapa de carpetas y notebooks</title><style>
+:root{--tx:#1f2328;--mu:#59636e;--bd:#d8dee4;--bg:#f6f8fa;--ac:#0b5cad;
+--ok:#1a7f37;--okb:#dafbe1;--in:#0b5cad;--inb:#ddf4ff;--wa:#9a6700;--wab:#fff8c5;--er:#cf222e;--erb:#ffebe9;--gr:#59636e;--grb:#eaeef2}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--tx);background:#fff}
+main{max-width:1120px;margin:0 auto;padding:28px 24px 60px}
+a{color:var(--ac)}
+h1{font-size:28px;margin:6px 0 4px}
+h2{font-size:21px;margin:34px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--bd)}
+h3{font-size:17px;margin:0 0 6px}
+.sub{color:var(--mu);margin:0 0 18px}
+.nav{font-size:13px;color:var(--mu)}
+.lead{font-size:16px;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:14px 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.card{border:1px solid var(--bd);border-radius:10px;padding:14px 16px;background:#fff}
+.nb{border:1px solid var(--bd);border-radius:10px;padding:14px 16px;margin:12px 0;background:#fff}
+.nb .path{font-family:Consolas,monospace;font-size:13px;color:var(--mu);word-break:break-all}
+.nb dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:10px 0 0}
+.nb dt{font-weight:600;color:var(--mu);font-size:13px;padding-top:1px}
+.nb dd{margin:0}
+.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.b-auto{background:var(--okb);color:var(--ok)} .b-param{background:var(--inb);color:var(--in)}
+.b-man{background:var(--wab);color:var(--wa)} .b-hist{background:var(--grb);color:var(--gr)} .b-err{background:var(--erb);color:var(--er)}
+code{font-family:Consolas,monospace;font-size:13px;background:var(--bg);border:1px solid var(--bd);border-radius:5px;padding:0 4px}
+pre{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;overflow:auto;font-size:13px;line-height:1.45}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg);font-weight:600}
+.box{border-radius:10px;padding:12px 16px;margin:12px 0;border:1px solid}
+.warn{background:var(--wab);border-color:#eac54f} .info{background:var(--inb);border-color:#80ccff} .bad{background:var(--erb);border-color:#ff8182} .good{background:var(--okb);border-color:#4ac26b}
+.box h3{margin-bottom:4px}
+ol li,ul li{margin:3px 0}
+.legend span{margin-right:10px}
+.muted{color:var(--mu);font-size:13px}
+details{margin:8px 0} summary{cursor:pointer;font-weight:600}
+footer{margin-top:40px;color:var(--mu);font-size:12px;border-top:1px solid var(--bd);padding-top:10px}
+</style></head><body><main><h1>Loyalty 2026 · mapa de carpetas y notebooks</h1><p class="sub">Qué hay en cada carpeta, qué está automatizado y qué cambiar.</p>
+<p class="legend muted">Nivel de automatización: <span class="badge b-auto">Automático</span> corre solo, no se toca · <span class="badge b-param">Cambiar 1–2 parámetros</span> se cambia el mes u otro parámetro y se corre · <span class="badge b-man">Manual / revisar</span> hay valores fijos o pasos a mano · <span class="badge b-hist">Análisis puntual</span> análisis de una vez · <span class="badge b-hist">Histórico: no se corre</span></p>
+<div class="lead">Todo el trabajo de Loyalty (Día a Día e Insuma Puntos) está en estas carpetas. Cada una tiene su <code>LEEME.html</code>
+con lo que hace cada notebook, qué está automatizado y qué hay que cambiar.</div>
+<h2>Carpetas</h2><div class="grid"><div class="card"><h3><a href="Creacion%20Retos/LEEME.html">Creacion Retos</a><span class="badge b-param">Cambiar 1–2 parámetros</span></h3><p style="margin:4px 0 0"><b>Mensual.</b> Arma las bases y metas de los retos: Insuma (Ticket, Mix, árboles, Canasta) y Día a Día (Ticket e Impulso, Marcas, Surtido). Se cambia el mes y se corre.</p></div><div class="card"><h3><a href="seguimiento%20diario%20retos/LEEME.html">seguimiento diario retos</a><span class="badge b-auto">Automático</span></h3><p style="margin:4px 0 0"><b>Diario.</b> Un orquestador corre los 6 seguimientos y deja los Excel para Comercial. <b>Es una copia nueva (16/12)</b>: la que se corre hoy está en Documentos\trabajos\amenidades\loyalty. Ver análisis.</p></div><div class="card"><h3><a href="medicion%20insuma/LEEME.html">medicion insuma</a><span class="badge b-param">Cambiar 1–2 parámetros</span></h3><p style="margin:4px 0 0"><b>Mensual.</b> Brecha acción vs control de los clientes sin descuento digital. Se suben 2 meses en la configuración.</p></div><div class="card"><h3><a href="Grupos%20Accion%20y%20Control/LEEME.html">Grupos Accion y Control</a><span class="badge b-hist">Análisis puntual</span></h3><p style="margin:4px 0 0">Impacto de Día a Día en MBA Huancayo (noviembre). Dos diseños (≥4/6 y frecuencia 2–6); falta decidir el oficial.</p></div><div class="card"><h3><a href="Analisis%20extra/LEEME.html">Analisis extra</a><span class="badge b-hist">Análisis puntual</span></h3><p style="margin:4px 0 0">Comparativa del Reto Ticket de noviembre y metas de surtido ideal (v15).</p></div><div class="card"><h3><a href="seguimiento%20diario%20retos%28octubre%29/LEEME.html">seguimiento diario retos(octubre)</a><span class="badge b-hist">Histórico: no se corre</span></h3><p style="margin:4px 0 0">Versión de octubre del seguimiento. Reemplazada; no correr.</p></div><div class="card"><h3><a href="1.%20Proyecto_RetoTicket/LEEME.html">1. Proyecto_RetoTicket</a><span class="badge b-hist">Histórico: no se corre</span></h3><p style="margin:4px 0 0">Gantt y PPT técnica del modelo LightGBM. Sin notebooks.</p></div></div>
+
+<h2>Calendario: qué toca y cuándo</h2>
+<table><tr><th>Cuándo</th><th>Qué</th><th>Dónde</th></tr>
+<tr><td>Cada día</td><td>Correr el orquestador y enviar los Excel</td><td>seguimiento diario retos</td></tr>
+<tr><td>Antes del día 6 de cada mes</td><td>Inputs del mes nuevo, plantilla de Categorías, copia de <code>surtido_ideal_cia</code>, periodo de segmentación</td><td>seguimiento diario retos</td></tr>
+<tr><td>Desde el día 1 del mes del reto</td><td>Reto Marcas Día a Día (necesita el mes anterior cerrado)</td><td>Creacion Retos/diadia/Reto Marcas</td></tr>
+<tr><td>Antes de que empiece el reto</td><td>Retos Insuma (cambiar <code>MES_RETO</code> en <code>config_retos.py</code>) y Reto Ticket e Impulso Día a Día (mes automático)</td><td>Creacion Retos</td></tr>
+<tr><td>Desde el día 1 del mes del reto</td><td>Reto Surtido Día a Día (necesita el mes anterior cerrado)</td><td>Creacion Retos/diadia/Reto Surtido</td></tr>
+<tr><td>Viernes después del cierre de mes</td><td>Medición de la exclusión Insuma</td><td>medicion insuma</td></tr></table>
+
+<h2>Pendiente para enero 2027</h2>
+<table><tr><th>Tarea</th><th>Dónde</th><th>Estado</th></tr>
+<tr><td>Decidir qué carpeta de seguimiento es la oficial (esta copia o la de Documentos)</td><td>seguimiento diario retos</td><td><span class="badge b-man">Por decidir</span></td></tr>
+<tr><td>Crear <code>inputs\diadia\2027-01</code> e <code>inputs\insuma\2027-01</code> con los Excel de Comercial (antes del 6/1)</td><td>seguimiento diario retos</td><td><span class="badge b-man">Pendiente</span></td></tr>
+<tr><td><code>armar_plantilla_insuma.py</code>: <code>MES="2027-01"</code>, <code>BASE_MES="2026-12"</code>, <code>MES_TEXTO="enero"</code></td><td>seguimiento diario retos</td><td><span class="badge b-man">Pendiente</span></td></tr>
+<tr><td>Copia de <code>surtido_ideal_cia</code> de diciembre en <code>TABLAS_SURTIDO_CIA_CONGELADAS</code></td><td>seguimiento diario retos</td><td><span class="badge b-man">Pendiente</span></td></tr>
+<tr><td>Actualizar <code>PERIODO_SEGMENTACION</code> (Ticket Insuma) y el periodo de la celda 5 de Categorías (hoy 2026-09-01)</td><td>seguimiento diario retos</td><td><span class="badge b-man">Pendiente</span></td></tr>
+<tr><td>Reto Ticket e Impulso (<code>RETO_TICKET_IMPULSO</code>): correrlo en diciembre da el reto de enero</td><td>Creacion Retos</td><td><span class="badge b-auto">Mes automático</span></td></tr>
+<tr><td>Reto Surtido: correr desde el 1/1 (si llega un universo nuevo, reemplazar <code>Giro_y_DEX_clientes.xlsx</code> en <code>inputs/</code>) (<code>MES_RETO="2027-01"</code>)</td><td>Creacion Retos</td><td><span class="badge b-man">Pendiente</span></td></tr>
+<tr><td>Reto Marcas (solo Aceites): versión final con diciembre cerrado, desde el 1/1</td><td>Creacion Retos</td><td><span class="badge b-param">Corrida preliminar hecha el 17/12</span></td></tr>
+<tr><td>Retos Insuma: <code>MES_RETO="2027-01"</code></td><td>Creacion Retos</td><td><span class="badge b-auto">Ya configurado</span></td></tr>
+<tr><td>Medición Insuma: <code>MES_CIERRE="2026-12"</code>, <code>MES_CIERRE_ANTERIOR="2026-11"</code></td><td>medicion insuma</td><td><span class="badge b-man">Pendiente (enero)</span></td></tr></table>
+<div class="box info"><h3>Común a todo</h3>BigQuery con billing en <code>acpe-dev-uc-sandbox-aa</code> (los datos se leen de <code>acpe-prod-dlk-shrd-gld</code>). Varios notebooks avisan con <code>[!]</code> cuando el mes de historia está incompleto: leer esos avisos antes de enviar.</div>
+<footer>Generado el 17/12/2026 a partir del código de los notebooks (no de sus resultados). Si cambias un notebook, actualiza esta página.</footer></main></body></html>

@@ -1,0 +1,53 @@
+# ============================================================================
+# Loyalty: al repositorio va SOLO codigo y documentacion.
+# Los datos (Excel, CSV, parquet, presentaciones, modelos) y las salidas de las
+# corridas se quedan en OneDrive. Los notebooks suben SIN resultados guardados
+# (los limpia nbstripout, ver .gitattributes).
+# ============================================================================
+
+# --- Archivos de datos y entregables ---
+*.xlsx
+*.xlsm
+*.xls
+*.csv
+*.parquet
+*.pkl
+*.joblib
+*.pptx
+*.ppt
+*.docx
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.zip
+
+# --- Reportes HTML de resultados (pueden traer datos de clientes) ---
+# Solo suben las guias y la documentacion.
+*.html
+!LEEME*.html
+!Guia*.html
+!PORTAL_LOYALTY.html
+
+# --- Carpetas de entradas, salidas y corridas ---
+inputs/
+outputs/
+Salidas/
+salidas/
+salidas_*/
+entrada/
+Ejecuciones/
+ejecuciones/
+cache/
+backups/
+modelo/
+
+# --- Sistema y Python ---
+desktop.ini
+Thumbs.db
+~$*
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/

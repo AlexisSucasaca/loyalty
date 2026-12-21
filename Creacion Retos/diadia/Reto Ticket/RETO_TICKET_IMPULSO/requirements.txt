@@ -1,0 +1,13 @@
+# Python 3.12 · probado en un entorno limpio con Python 3.12.16 (también corre en 3.11)
+# Instalar: pip install -r requirements.txt
+pandas==2.3.3
+numpy==1.26.4
+lightgbm==4.7.0
+scikit-learn==1.8.0          # lo usa lightgbm (LGBMRegressor)
+pyarrow==23.0.1
+openpyxl==3.1.5
+google-cloud-bigquery==3.40.0
+google-cloud-bigquery-storage==2.39.0
+db-dtypes==1.5.0
+ipykernel==7.1.0
+papermill==2.7.0

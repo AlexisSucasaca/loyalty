@@ -1,0 +1,12 @@
+LEGACY — material que ya no se usa (movido el 2026-12-01)
+
+Motivo 1: universo anterior. Todo se hizo con la hoja `clientes con retos nov`. Desde el 2026-12-01 el input es la plantilla
+"Plantilla-Cliente-Perfecto-con surtido Noviembre 2026 vf (1).xlsx" filtrada a MBA (0284).
+  - presentaciones/   decks anteriores (v1 a v4, resumen, tacna, categorias, escenarios)
+  - documentos/       HTML y Word explicativos del universo anterior (incluye por_que_no_hay_paralelismo)
+  - outputs_universo_retos_nov/   Excels y PNG de las corridas anteriores (no se sobrescriben, sirven para comparar)
+
+Motivo 2: enfoque abandonado.
+  - notebooks/..._ancova_paralelismo.ipynb   test de paralelismo previo a mayo (el usuario decidio limitar el analisis a may-oct 2026)
+  - notebooks/..._iteracion_paralelismo.ipynb   re-emparejar con historia previa: 0 de 15 configuraciones paralelas
+  - notebooks/..._categorias.ipynb   superado por el notebook de escenarios (total + 5 categorias x 3 controles)
