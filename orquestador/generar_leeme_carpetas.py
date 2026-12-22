@@ -390,19 +390,6 @@ analisis = LEYENDA + """
 <p class="muted">BigQuery: billing en <code>acpe-dev-uc-sandbox-aa</code>. Detalle en <code>README.md</code> de esta carpeta.</p>
 """
 
-# =====================================================================================================
-# PROYECTO RETO TICKET
-# =====================================================================================================
-proyecto = """
-<div class="lead">Documentación del <b>proyecto de modelo de pronóstico del Reto Ticket</b>. <b>No hay notebooks ni nada automatizado</b> en esta carpeta.</div>
-<table><tr><th>Carpeta</th><th>Contenido</th></tr>
-<tr><td><code>1. Información</code></td><td><code>Gannt_Modelo_Pronostico_Ticket.xlsx</code> (cronograma)</td></tr>
-<tr><td><code>2.Análisis</code></td><td>Vacía</td></tr>
-<tr><td><code>3.Resultados</code></td><td><code>PPT_tecnica_modelo_LightGBM_20261202.pptx</code> (PPT técnica del modelo, 02/12/2026)</td></tr>
-<tr><td><code>4. Implementacion</code></td><td>Vacía</td></tr></table>
-<p class="muted">El modelo LightGBM en producción y el reto de ticket e impulso que lo usa están en <a href="../Creacion%20Retos/LEEME.html">Creacion Retos</a> → <code>diadia/Reto Ticket/RETO_TICKET_IMPULSO/</code>.</p>
-"""
-
 PAGINAS = {
     "Creacion Retos": ("Creación de retos Loyalty", "Qué hace cada notebook, qué está automatizado y qué cambiar cada mes.", creacion),
     "seguimiento diario retos": ("Seguimiento diario de retos", "Notebooks que miden cada día el avance de los retos · incluye el análisis de esta carpeta nueva.", seguimiento),
@@ -410,7 +397,6 @@ PAGINAS = {
     "medicion insuma": ("Medición: exclusión del descuento digital Insuma", "Corrida mensual acción vs control.", medicion),
     "Grupos Accion y Control": ("Grupos acción y control", "Impacto de Día a Día en MBA Huancayo.", grupos),
     "Analisis extra": ("Análisis extra", "Análisis puntuales que apoyan a los retos.", analisis),
-    "1. Proyecto_RetoTicket": ("Proyecto Reto Ticket (modelo de pronóstico)", "Documentación del proyecto.", proyecto),
 }
 
 for carpeta, (tit, sub, cuerpo) in PAGINAS.items():

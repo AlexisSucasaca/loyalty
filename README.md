@@ -278,7 +278,7 @@ Loyalty/
 ├── medicion insuma/            exclusión del descuento digital
 ├── Grupos Accion y Control/    MBA Huancayo
 ├── Analisis extra/             análisis puntuales
-├── seguimiento diario retos(octubre)/ · 1. Proyecto_RetoTicket/   histórico
+├── seguimiento diario retos(octubre)/   histórico
 ```
 
 ## Requisitos

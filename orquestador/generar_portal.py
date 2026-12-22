@@ -399,7 +399,7 @@ def readme():
             "├── medicion insuma/            exclusión del descuento digital",
             "├── Grupos Accion y Control/    MBA Huancayo",
             "├── Analisis extra/             análisis puntuales",
-            "├── seguimiento diario retos(octubre)/ · 1. Proyecto_RetoTicket/   histórico",
+            "├── seguimiento diario retos(octubre)/   histórico",
             "```", "",
             "## Requisitos", "",
             "- Python 3.11 o 3.12: `pip install -r requirements.txt`.",

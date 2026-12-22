@@ -307,7 +307,6 @@ ALIAS = {
 # Carpetas de referencia que ya no se corren (salen en el portal, no en el orquestador).
 HISTORICO = [
     ("seguimiento diario retos(octubre)", "Seguimiento diario de octubre 2026", "Versión anterior del seguimiento. Reemplazada; no correr."),
-    ("1. Proyecto_RetoTicket", "Proyecto Reto Ticket (modelo de pronóstico)", "Gantt y PPT técnica del modelo LightGBM. Sin notebooks."),
     ("Analisis extra", "Metas de surtido ideal v14 / v15 (Analisis extra/surtido)", "Origen del Reto Surtido; v15 acepta registrados sin reto."),
 ]
 
