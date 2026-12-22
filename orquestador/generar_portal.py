@@ -8,6 +8,7 @@ Volver a correrlo cada vez que se cambie catalogo.py, el calendario o los pendie
 """
 import datetime
 import html
+import re
 import sys
 from pathlib import Path
 from urllib.parse import quote
@@ -357,15 +358,44 @@ def md_link(rel, texto=None):
     return f"[{texto or rel.split('/')[-1]}]({ruta_url(rel)})"
 
 
+def mermaid_gantt():
+    """Diagrama de fechas del plan en Mermaid (GitHub lo dibuja). El dia habil k se dibuja como el dia k de un mes ficticio."""
+    out = ["```mermaid", '%%{init: {"gantt": {"leftPadding": 240, "barHeight": 22, "fontSize": 13}}}%%', "gantt", "    title Plan del mes por día hábil (sección Loyalty)", "    dateFormat YYYY-MM-DD",
+           "    axisFormat %d", "    tickInterval 1day"]
+    for p in catalogo.PLAN_MENSUAL:
+        sec = p["nombre"] + (" · no parar" if p["no_parar"] else "")
+        out.append(f"    section {sec}")
+        for i, (d, h, t) in enumerate(p["dias"]):
+            nombre = {"E": "Ejecución", "I": "Iteración", "C": p.get("texto", "continuo")}[t]
+            if i == 0:
+                nombre += f" · {p['responsable']}"
+            tag = {"E": "crit, " if p["criticidad"] == "alta" else "", "I": "active, ", "C": "done, "}[t]
+            out.append(f"    {nombre.replace(':', ' ')} :{tag}2000-01-{d:02d}, {h - d + 1}d")
+    out.append("```")
+    return out
+
+
 def readme():
+    def ancla(t):
+        return re.sub(r"[^\w\- ]", "", t.lower()).strip().replace(" ", "-")
+    indice = ["| Actividad | Línea | Frecuencia | Orquestador |", "|---|---|---|---|"] + [
+        f"| [{a['nombre']}](#{ancla(a['nombre'])}) | {LINEA_TXT[a['linea']]} | {a['frecuencia']} | "
+        + (f"`{a['clave']}`" if a["ejecutar"] else "a mano") + " |" for a in catalogo.ACTIVIDADES]
     out = ["# Loyalty 2026 · Insuma Puntos y Día a Día", "",
-           "Código y documentación de las actividades de Loyalty: creación de retos, seguimiento diario, medición y grupos acción/control.",
-           "El portal con todo el detalle (y enlaces que abren cada notebook en VS Code) es "
-           "[`PORTAL_LOYALTY.html`](PORTAL_LOYALTY.html): abrirlo desde la carpeta de OneDrive. "
-           "Qué Excel dejar y qué línea cambiar antes de correr cada proceso: [`GUIA_INPUTS.html`](GUIA_INPUTS.html) "
-           "(se genera con `python orquestador/generar_guia_inputs.py`).", "",
+           "Código y documentación de las actividades de Loyalty: creación de retos, seguimiento diario, medición y grupos acción/control.", "",
+           "| 📅 [Plan del mes](#-plan-del-mes-por-día-hábil) | 📄 [Qué cambiar antes de correr](GUIA_INPUTS.md) | ▶️ [Cómo ejecutar](#cómo-ejecutar) "
+           "| 📚 [Actividades](#actividades) |", "|---|---|---|---|", "",
            "> **Este repositorio solo tiene código y documentación.** Los notebooks suben sin resultados (`nbstripout`) y los datos "
-           "(Excel, CSV, parquet, presentaciones, carpetas de entradas y salidas) se quedan en OneDrive (ver `.gitignore`).", "",
+           "(Excel, CSV, parquet, presentaciones, carpetas de entradas y salidas) se quedan en OneDrive (ver `.gitignore`).  ",
+           "> En la carpeta de OneDrive también está [`PORTAL_LOYALTY.html`](PORTAL_LOYALTY.html): la misma información con enlaces que abren "
+           "cada notebook en VS Code (abrirlo con doble clic desde el Explorador; en GitHub se ve como código).", "",
+           "## 📅 Plan del mes por día hábil", "",
+           "Rojo = ejecución de criticidad alta · celeste = iteración · gris = continuo. El eje es el día hábil del mes (1 a 22).", "",
+           *mermaid_gantt(), "",
+           "## Qué cambiar antes de correr", "",
+           "👉 **[GUIA_INPUTS.md](GUIA_INPUTS.md)**: por cada proceso, qué Excel dejar (carpeta exacta, nombre, hoja y columnas) y qué línea "
+           "de código cambiar, con lo que ya está listo y lo que falta.", "",
+           "## Actividades", "", *indice, "",
            "## Cómo ejecutar", "",
            f"1. Cambiar los parámetros de la actividad en su notebook (casi siempre `MES_RETO`; ver las tablas de abajo).",
            f"2. Abrir {md_link('orquestador/EJECUTAR_LOYALTY.ipynb', '`orquestador/EJECUTAR_LOYALTY.ipynb`')} y en la celda 1 poner "
@@ -386,9 +416,9 @@ def readme():
                 out += [f"| {'`' + v + '`' if v else '—'} | `{arch}` | {n.replace('|', '/')} |" for arch, v, n in a["parametros"]]
             if a["avisos"]:
                 out += [""] + [f"> ⚠ {av}  " for av in a["avisos"]]
-            out += ["", f"Detalle: {md_link(a['carpeta'].split('/')[0] + '/LEEME.html', a['carpeta'].split('/')[0] + '/LEEME.html')}", ""]
-    out += ["## Plan del mes por día hábil", "",
-            "Sección Loyalty del calendario del equipo (E = ejecución, I = iteración).", "",
+            out += ["", f"Detalle: {md_link(a['carpeta'].split('/')[0] + '/LEEME.md', a['carpeta'].split('/')[0] + '/LEEME.md')}", ""]
+    out += ["## Plan del mes: detalle por actividad", "",
+            "Sección Loyalty del calendario del equipo (E = ejecución, I = iteración). Diagrama arriba: [Plan del mes](#-plan-del-mes-por-día-hábil).", "",
             "| Día hábil | Actividad | Responsable | Criticidad | No parar | Notebooks | Orquestador |", "|---|---|---|---|---|---|---|"]
     for p in catalogo.PLAN_MENSUAL:
         nbs = ", ".join(md_link(r, t) for r, t in p["abrir"]) or p.get("fuera", "—")
@@ -422,3 +452,6 @@ if __name__ == "__main__":
     (RAIZ / "PORTAL_LOYALTY.html").write_text(portal(), encoding="utf-8")
     (RAIZ / "README.md").write_text(readme(), encoding="utf-8")
     print("OK:", RAIZ / "PORTAL_LOYALTY.html", "y README.md")
+    import html_a_md  # version .md (legible en GitHub) de cada LEEME.html y Guia*.html
+    for d in html_a_md.convertir_todo():
+        print("OK:", d.relative_to(RAIZ))

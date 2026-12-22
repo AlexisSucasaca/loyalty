@@ -1,9 +1,65 @@
 # Loyalty 2026 · Insuma Puntos y Día a Día
 
 Código y documentación de las actividades de Loyalty: creación de retos, seguimiento diario, medición y grupos acción/control.
-El portal con todo el detalle (y enlaces que abren cada notebook en VS Code) es [`PORTAL_LOYALTY.html`](PORTAL_LOYALTY.html): abrirlo desde la carpeta de OneDrive. Qué Excel dejar y qué línea cambiar antes de correr cada proceso: [`GUIA_INPUTS.html`](GUIA_INPUTS.html) (se genera con `python orquestador/generar_guia_inputs.py`).
 
-> **Este repositorio solo tiene código y documentación.** Los notebooks suben sin resultados (`nbstripout`) y los datos (Excel, CSV, parquet, presentaciones, carpetas de entradas y salidas) se quedan en OneDrive (ver `.gitignore`).
+| 📅 [Plan del mes](#-plan-del-mes-por-día-hábil) | 📄 [Qué cambiar antes de correr](GUIA_INPUTS.md) | ▶️ [Cómo ejecutar](#cómo-ejecutar) | 📚 [Actividades](#actividades) |
+|---|---|---|---|
+
+> **Este repositorio solo tiene código y documentación.** Los notebooks suben sin resultados (`nbstripout`) y los datos (Excel, CSV, parquet, presentaciones, carpetas de entradas y salidas) se quedan en OneDrive (ver `.gitignore`).  
+> En la carpeta de OneDrive también está [`PORTAL_LOYALTY.html`](PORTAL_LOYALTY.html): la misma información con enlaces que abren cada notebook en VS Code (abrirlo con doble clic desde el Explorador; en GitHub se ve como código).
+
+## 📅 Plan del mes por día hábil
+
+Rojo = ejecución de criticidad alta · celeste = iteración · gris = continuo. El eje es el día hábil del mes (1 a 22).
+
+```mermaid
+%%{init: {"gantt": {"leftPadding": 240, "barHeight": 22, "fontSize": 13}}}%%
+gantt
+    title Plan del mes por día hábil (sección Loyalty)
+    dateFormat YYYY-MM-DD
+    axisFormat %d
+    tickInterval 1day
+    section Reto ticket surtido · no parar
+    Ejecución · Alexis :crit, 2000-01-01, 1d
+    Iteración :active, 2000-01-02, 1d
+    section Brechas desconexión Insuma
+    Ejecución · Diego :2000-01-04, 1d
+    section Retos loyalty Insuma
+    Ejecución · Diego :crit, 2000-01-11, 1d
+    Iteración :active, 2000-01-12, 1d
+    section Retos mix aceite Cajamarca
+    Ejecución · Diego :crit, 2000-01-13, 1d
+    Iteración :active, 2000-01-14, 1d
+    section Reto ticket impulso · no parar
+    Ejecución · Diego :crit, 2000-01-20, 1d
+    Iteración :active, 2000-01-21, 1d
+    section Reto ticket total · no parar
+    Ejecución · Diego :crit, 2000-01-20, 1d
+    Iteración :active, 2000-01-21, 1d
+    section Seguimiento reto ticket · no parar
+    producción · CMP y AS · diario · Diego :done, 2000-01-01, 22d
+    section Seguimiento reto mix · no parar
+    activo · CMP y AS · diario · Diego :done, 2000-01-01, 22d
+```
+
+## Qué cambiar antes de correr
+
+👉 **[GUIA_INPUTS.md](GUIA_INPUTS.md)**: por cada proceso, qué Excel dejar (carpeta exacta, nombre, hoja y columnas) y qué línea de código cambiar, con lo que ya está listo y lo que falta.
+
+## Actividades
+
+| Actividad | Línea | Frecuencia | Orquestador |
+|---|---|---|---|
+| [Seguimiento diario de retos](#seguimiento-diario-de-retos) | Insuma y Día a Día | Diario | `seguimiento_diario` |
+| [Reto Ticket e Impulso](#reto-ticket-e-impulso) | Día a Día | Mensual | `reto_ticket_impulso` |
+| [Reto Marcas (ticket por marca)](#reto-marcas-ticket-por-marca) | Día a Día | Mensual | `reto_marcas` |
+| [Reto Surtido (metas de surtido ideal)](#reto-surtido-metas-de-surtido-ideal) | Día a Día | Mensual | `reto_surtido` |
+| [Grupos acción y control · MBA Huancayo](#grupos-acción-y-control--mba-huancayo) | Día a Día | Puntual | a mano |
+| [Comparativa Reto Ticket nov-26 (estable / no estable)](#comparativa-reto-ticket-nov-26-estable--no-estable) | Día a Día | Puntual | a mano |
+| [Reto Ticket Insuma](#reto-ticket-insuma) | Insuma Puntos | Mensual | `retos_insuma_ticket` |
+| [Reto Mix Insuma (por categoría y por árboles)](#reto-mix-insuma-por-categoría-y-por-árboles) | Insuma Puntos | Mensual | `retos_insuma_mix` |
+| [Reto Canasta Insuma (cross selling)](#reto-canasta-insuma-cross-selling) | Insuma Puntos | Mensual | `retos_insuma_canasta` |
+| [Medición · exclusión del descuento digital Insuma](#medición--exclusión-del-descuento-digital-insuma) | Insuma Puntos | Mensual | `medicion_exclusion_insuma` |
 
 ## Cómo ejecutar
 
@@ -34,7 +90,7 @@ Paso 1: tendencia de compra de cada inscrito y proyección del mes en curso. Pas
 | `ARCHIVO_INSCRITOS` | `Creacion Retos/insuma/config_retos.py` | Si llega una lista nueva (dejarla en 00_inputs/inscritos/). |
 | `HOJA_INSCRITOS` | `Creacion Retos/insuma/config_retos.py` | Hoja de esa lista. |
 
-Detalle: [Creacion Retos/LEEME.html](Creacion%20Retos/LEEME.html)
+Detalle: [Creacion Retos/LEEME.md](Creacion%20Retos/LEEME.md)
 
 ### Reto Mix Insuma (por categoría y por árboles)
 
@@ -55,7 +111,7 @@ Por categoría: clientes para captación, reactivación y upsell, y un ticket po
 
 > ⚠ Si Comercial cambia los árboles o los SKU de cada rama, se editan dentro del notebook de árboles.  
 
-Detalle: [Creacion Retos/LEEME.html](Creacion%20Retos/LEEME.html)
+Detalle: [Creacion Retos/LEEME.md](Creacion%20Retos/LEEME.md)
 
 ### Reto Canasta Insuma (cross selling)
 
@@ -73,7 +129,7 @@ Busca productos 'gancho' que se compran junto con la categoría a impulsar (lift
 |---|---|---|
 | `MES_RETO` | `Creacion Retos/insuma/config_retos.py` | El mismo de todo Insuma. |
 
-Detalle: [Creacion Retos/LEEME.html](Creacion%20Retos/LEEME.html)
+Detalle: [Creacion Retos/LEEME.md](Creacion%20Retos/LEEME.md)
 
 ### Medición · exclusión del descuento digital Insuma
 
@@ -95,7 +151,7 @@ Brecha (pp) de compras entre los 443 clientes a los que se les quitó el descuen
 > ⚠ AL FINAL CIERRA TODOS LOS EXCEL ABIERTOS (taskkill /F /IM EXCEL.EXE): guardar y cerrar Excel antes de correrlo.  
 > ⚠ El PPT resumen se actualiza a mano.  
 
-Detalle: [medicion insuma/LEEME.html](medicion%20insuma/LEEME.html)
+Detalle: [medicion insuma/LEEME.md](medicion%20insuma/LEEME.md)
 
 ## Día a Día
 
@@ -126,7 +182,7 @@ Reto de ticket (escala 1 y 2) y de impulso (Cereales, Galletas, Inka Chips) por 
 > ⚠ Todavía no se corrió con datos reales (solo con datos simulados): la primera corrida es la prueba.  
 > ⚠ 5_version_3_DEX/ es la versión anterior (reto de dic-26); el orquestador no la corre.  
 
-Detalle: [Creacion Retos/LEEME.html](Creacion%20Retos/LEEME.html)
+Detalle: [Creacion Retos/LEEME.md](Creacion%20Retos/LEEME.md)
 
 ### Reto Marcas (ticket por marca)
 
@@ -148,7 +204,7 @@ Meta en soles por cliente sobre la marca, según su estado con ella: captación,
 
 > ⚠ Las metas incrementales con factor 3 son de 2 a 10 veces la venta mensual real (el QA del notebook lo avisa).  
 
-Detalle: [Creacion Retos/LEEME.html](Creacion%20Retos/LEEME.html)
+Detalle: [Creacion Retos/LEEME.md](Creacion%20Retos/LEEME.md)
 
 ### Reto Surtido (metas de surtido ideal)
 
@@ -169,7 +225,7 @@ Meta de surtido ideal por cliente (imperdonables y estratégicos): max(base + CI
 
 > ⚠ Si la surtido_ideal_cia ya se refrescó con el mes nuevo, Rodríguez sale con cumplimiento bajo: revisar la línea 'Foto cia'.  
 
-Detalle: [Creacion Retos/LEEME.html](Creacion%20Retos/LEEME.html)
+Detalle: [Creacion Retos/LEEME.md](Creacion%20Retos/LEEME.md)
 
 ### Grupos acción y control · MBA Huancayo
 
@@ -192,7 +248,7 @@ Impacto de tener Día a Día en MBA Huancayo: acción = bodegas de MBA; control 
 
 > ⚠ Las versiones sin sufijo (≥ 4/6 meses) están en la misma carpeta; ver su LEEME.html.  
 
-Detalle: [Grupos Accion y Control/LEEME.html](Grupos%20Accion%20y%20Control/LEEME.html)
+Detalle: [Grupos Accion y Control/LEEME.md](Grupos%20Accion%20y%20Control/LEEME.md)
 
 ### Comparativa Reto Ticket nov-26 (estable / no estable)
 
@@ -206,7 +262,7 @@ Cumplimiento del Reto Ticket de noviembre por DEX × tipo de cliente y segmento;
 |---|---|---|
 | 1 | [Comparativa estable / no estable](Analisis%20extra/diadia/comparativa%20reto%20ticket/analisis_reto_ticket_estable_noestable.ipynb) | Para repetirlo con otro mes hay que cambiar archivos y fecha de corte dentro del notebook. |
 
-Detalle: [Analisis extra/LEEME.html](Analisis%20extra/LEEME.html)
+Detalle: [Analisis extra/LEEME.md](Analisis%20extra/LEEME.md)
 
 ## Comunes a Insuma y Día a Día
 
@@ -243,11 +299,11 @@ Mide con el sell out qué clientes ya cumplieron su reto y deja los Excel para C
 > ⚠ Celda 5 de Seguimiento_Categorias tiene el periodo de segmentación fijo ('2026-09-01').  
 > ⚠ Leer los avisos [!] del resumen antes de enviar los Excel.  
 
-Detalle: [seguimiento diario retos/LEEME.html](seguimiento%20diario%20retos/LEEME.html)
+Detalle: [seguimiento diario retos/LEEME.md](seguimiento%20diario%20retos/LEEME.md)
 
-## Plan del mes por día hábil
+## Plan del mes: detalle por actividad
 
-Sección Loyalty del calendario del equipo (E = ejecución, I = iteración).
+Sección Loyalty del calendario del equipo (E = ejecución, I = iteración). Diagrama arriba: [Plan del mes](#-plan-del-mes-por-día-hábil).
 
 | Día hábil | Actividad | Responsable | Criticidad | No parar | Notebooks | Orquestador |
 |---|---|---|---|---|---|---|

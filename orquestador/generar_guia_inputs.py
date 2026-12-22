@@ -215,8 +215,9 @@ def estado_archivo(p):
     hallados = [n for n in nombres if (n == p["patron"] if p["exacto"] else p["patron"].lower() in n.lower())]
     if hallados:
         fechas = [datetime.date.fromtimestamp(os.path.getmtime(os.path.join(carpeta, n))) for n in hallados]
-        if p["cada_mes"] and max(fechas) < HOY.replace(day=1):
-            return "cambiar", "es de un mes anterior: reemplazar", list(zip(hallados, fechas))
+        desde = datetime.date(int(RETO_PREVIO[:4]), int(RETO_PREVIO[5:]), 1)   # se arma en el mes anterior al reto
+        if p["cada_mes"] and max(fechas) < desde:
+            return "cambiar", f"es de un reto anterior: reemplazar con la del reto de {RETO_TXT}", list(zip(hallados, fechas))
         return ("ok" if (p["opcional"] or len(hallados) == 1) else "cambiar",
                 ("está" if len(hallados) == 1 else f"hay {len(hallados)}: dejar solo uno"),
                 list(zip(hallados, fechas)))
@@ -408,6 +409,69 @@ Los valores y archivos de esta página se leyeron el {HOY:%d/%m/%Y}; para actual
 </main><script>{JS}</script></body></html>"""
 
 
+# ------------------------------------------------------------------ Markdown (se lee en GitHub)
+EMOJI_EST = {"ok": "✅", "cambiar": "⚠️", "revisar": "🔎"}
+
+
+def _url(rel):
+    from urllib.parse import quote
+    return quote(rel.replace("\\", "/"))
+
+
+def paso_md(n, p):
+    out = []
+    if p["tipo"] == "archivo":
+        est, txt, hallados = estado_archivo(p)
+        nombre = p["patron"] if p["exacto"] else f"…{p['patron']}….xlsx"
+        out.append(f"#### {n}. 📄 Dejar este Excel{' (solo si cambia)' if p['opcional'] else ''} — {EMOJI_EST[est]} {txt}")
+        filas = [("📁 Carpeta", f"`{p['carpeta']}/`"),
+                 ("📄 Archivo", f"**`{nombre}`**" + ("" if p["exacto"] else " — el nombre solo tiene que *contener* ese texto")),
+                 ("Hoja", p["hoja"]), ("Columnas", " · ".join(f"`{c}`" for c in p["columnas"])),
+                 ("Qué es", p["que_es"]), ("Lo usa", p["lo_usa"]), ("Viene de", p["origen"]), ("Cuándo", p["cuando"]),
+                 ("Hoy", "; ".join(f"**{a}** (modificado {f:%d/%m/%Y})" for a, f in hallados) if hallados else f"**{txt}**")]
+        out += ["", "| | |", "|---|---|"] + [f"| **{k}** | {v.replace('|', '/')} |" for k, v in filas if v]
+    elif p["tipo"] == "codigo":
+        actual = leer_valor(p)
+        est, txt = estado_codigo(p, actual)
+        out.append(f"#### {n}. ✏️ {'Cambiar esta línea' if est != 'ok' else 'Línea (ya está bien)'} — {EMOJI_EST[est]} {txt}")
+        out += ["", f"Archivo: [`{p['archivo']}`]({_url(p['archivo'])})", "", "```diff"]
+        if est != "ok" and p["poner"] is not None:
+            out += [f"- {p['var']} = {actual}", f"+ {p['var']} = {p['poner']}"]
+        else:
+            out += [f"  {p['var']} = {actual}"]
+        out += ["```", "", p["regla"]]
+    else:
+        out.append(f"#### {n}. ▶️ Correr este script")
+        out += ["", f"Archivo: [`{p['archivo']}`]({_url(p['archivo'])})", "", "```", f'python "{p["archivo"]}"', "```", "", p["que_hace"]]
+    return out, est if p["tipo"] != "script" else "revisar"
+
+
+def guia_md():
+    cuerpo, resumen = [], []
+    for pr in PROCESOS:
+        bloques, estados = [], []
+        for n, p in enumerate(pr["pasos"], 1):
+            b, est = paso_md(n, p)
+            bloques += b + [""]
+            estados.append(est)
+        c = {k: estados.count(k) for k in ("cambiar", "revisar", "ok")}
+        intro = re.sub(r"<code>(.*?)</code>", r"`\1`", pr["intro"]).replace("<b>", "**").replace("</b>", "**")
+        cuerpo += [f"## {pr['titulo']}", "", f"🗓 **{pr['cuando']}** · {pr['linea']} · notebook: [`{pr['notebook'].split('/')[-1]}`]({_url(pr['notebook'])})",
+                   "", intro, ""] + bloques + ["---", ""]
+        ancla = re.sub(r"[^\w\- ]", "", pr["titulo"].lower()).strip().replace(" ", "-")
+        resumen.append(f"| [{pr['titulo']}](#{ancla}) | {pr['cuando']} | ⚠️ {c['cambiar']} | 🔎 {c['revisar']} | ✅ {c['ok']} |")
+    return "\n".join([
+        "# Qué cambiar antes de correr", "",
+        "Para cada proceso de Loyalty: qué Excel dejar, en qué carpeta exacta, con qué hoja y columnas, y qué línea de código cambiar.", "",
+        f"> **Retos que se están armando: {RETO_TXT} {RETO[:4]}** · **Seguimiento y medición: {MES_SIG_TXT} {MES_SIG[:4]}**  ",
+        f"> Valores y archivos leídos el {HOY:%d/%m/%Y}. Para actualizar: `python orquestador/generar_guia_inputs.py`.", "",
+        "**Leyenda:** 📄 Excel a dejar · ✏️ línea de código (en rojo lo que hay, en verde lo que va) · ▶️ script a correr · "
+        "⚠️ por cambiar · 🔎 revisar · ✅ listo", "",
+        "| Proceso | Cuándo | Por cambiar | Revisar | Listo |", "|---|---|---|---|---|", *resumen, "", "---", "", *cuerpo,
+        "[← Volver al README](README.md)", ""])
+
+
 if __name__ == "__main__":
     (RAIZ / "GUIA_INPUTS.html").write_text(guia(), encoding="utf-8")
-    print("OK:", RAIZ / "GUIA_INPUTS.html")
+    (RAIZ / "GUIA_INPUTS.md").write_text(guia_md(), encoding="utf-8")
+    print("OK:", RAIZ / "GUIA_INPUTS.html", "y GUIA_INPUTS.md")
