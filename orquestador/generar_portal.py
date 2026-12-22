@@ -362,17 +362,54 @@ def mermaid_gantt():
     """Diagrama de fechas del plan en Mermaid (GitHub lo dibuja). El dia habil k se dibuja como el dia k de un mes ficticio."""
     out = ["```mermaid", '%%{init: {"gantt": {"leftPadding": 240, "barHeight": 22, "fontSize": 13}}}%%', "gantt", "    title Plan del mes por día hábil (sección Loyalty)", "    dateFormat YYYY-MM-DD",
            "    axisFormat %d", "    tickInterval 1day"]
-    for p in catalogo.PLAN_MENSUAL:
-        sec = p["nombre"] + (" · no parar" if p["no_parar"] else "")
+    # Filas numeradas: el numero es el mismo de la tabla de enlaces de INDEX.md (GitHub no deja hacer clic en el diagrama).
+    # Iteracion sin etiqueta de color "active": en el tema oscuro de GitHub su texto no se ve.
+    for n, p in enumerate(catalogo.PLAN_MENSUAL, 1):
+        sec = f"{n} · {p['nombre']}" + (" · no parar" if p["no_parar"] else "")
         out.append(f"    section {sec}")
         for i, (d, h, t) in enumerate(p["dias"]):
             nombre = {"E": "Ejecución", "I": "Iteración", "C": p.get("texto", "continuo")}[t]
             if i == 0:
                 nombre += f" · {p['responsable']}"
-            tag = {"E": "crit, " if p["criticidad"] == "alta" else "", "I": "active, ", "C": "done, "}[t]
+            tag = {"E": "crit, " if p["criticidad"] == "alta" else "", "I": "", "C": "done, "}[t]
             out.append(f"    {nombre.replace(':', ' ')} :{tag}2000-01-{d:02d}, {h - d + 1}d")
     out.append("```")
     return out
+
+
+def index_md():
+    """INDEX.md: plan del mes + enlace a cada notebook (GitHub muestra los .ipynb como pagina)."""
+    filas = ["| # | Actividad | Día hábil | Responsable | Criticidad | Notebooks (clic para abrir) | Orquestador |",
+             "|---|---|---|---|---|---|---|"]
+    for n, p in enumerate(catalogo.PLAN_MENSUAL, 1):
+        nbs = "<br>".join(f"📓 {md_link(r, t)}" for r, t in p["abrir"]) or f"_{p.get('fuera', '—')}_"
+        crit = ("🔴 alta" if p["criticidad"] == "alta" else "🟤 media") + (" · ⛔ no parar" if p["no_parar"] else "")
+        filas.append(f"| **{n}** | **{p['nombre']}** | {dias_txt(p)} | {quien(p)} | {crit} | {nbs} | "
+                     + (", ".join(f"`{c}`" for c in p["claves"]) or "—") + " |")
+    todas = []
+    for titulo, lineas in [("Insuma Puntos", ["Insuma"]), ("Día a Día", ["Dia a Dia"]), ("Insuma y Día a Día", ["Insuma y Dia a Dia"])]:
+        todas += [f"### {titulo}", "", "| Actividad | Etapa | Notebooks en orden | Detalle |", "|---|---|---|---|"]
+        for a in [x for x in catalogo.ACTIVIDADES if x["linea"] in lineas]:
+            nbs = "<br>".join(f"{i}. {md_link(r, t)}" for i, (r, t, _) in enumerate(a["notebooks"], 1))
+            carpeta = a["carpeta"].split("/")[0]
+            todas.append(f"| **{a['nombre']}**<br><sub>{a['frecuencia']} · {a['cuando'].replace('|', '/')}</sub> | {ETAPA_TXT[a['etapa']]} | {nbs} | "
+                         f"{md_link(carpeta + '/LEEME.md', 'LEEME')} |")
+        todas.append("")
+    backlog = ["| Actividad | Detalle | Estado |", "|---|---|---|"] + [f"| {n} | {d} | {s} |" for n, d, s, _ in catalogo.BACKLOG]
+    return "\n".join([
+        "# Índice de Loyalty · plan del mes y notebooks", "",
+        "| 🏠 [Inicio (README)](README.md) | 📄 [Qué cambiar antes de correr](GUIA_INPUTS.md) | ▶️ [Orquestador](orquestador/EJECUTAR_LOYALTY.ipynb) |",
+        "|---|---|---|", "",
+        "## 📅 Plan del mes por día hábil", "",
+        "🔴 rojo = ejecución de criticidad alta · morado/gris = iteración o ejecución de criticidad media · gris claro = continuo. "
+        "El eje es el día hábil del mes (1 a 22). **El número de cada fila es el de la tabla de abajo: ahí está el enlace a sus notebooks.**", "",
+        *mermaid_gantt(), "",
+        "## 📓 Notebooks de cada fila del plan", "", *filas, "",
+        "> Para correrlos: abrir el notebook desde la carpeta de OneDrive (o todos juntos con el orquestador, poniendo su clave en `CORRER`). "
+        "En GitHub se ve el código, sin resultados.", "",
+        "## 🗂 Todas las actividades y sus notebooks", "", *todas,
+        "## Backlog Loyalty (sin fecha)", "", *backlog, "",
+        f"_Generado el {HOY} con `python orquestador/generar_portal.py` desde `orquestador/catalogo.py`._", ""])
 
 
 def readme():
@@ -383,15 +420,16 @@ def readme():
         + (f"`{a['clave']}`" if a["ejecutar"] else "a mano") + " |" for a in catalogo.ACTIVIDADES]
     out = ["# Loyalty 2026 · Insuma Puntos y Día a Día", "",
            "Código y documentación de las actividades de Loyalty: creación de retos, seguimiento diario, medición y grupos acción/control.", "",
-           "| 📅 [Plan del mes](#-plan-del-mes-por-día-hábil) | 📄 [Qué cambiar antes de correr](GUIA_INPUTS.md) | ▶️ [Cómo ejecutar](#cómo-ejecutar) "
-           "| 📚 [Actividades](#actividades) |", "|---|---|---|---|", "",
+           "| 🗂 **[ÍNDICE: plan del mes con enlace a cada notebook](INDEX.md)** | 📄 [Qué cambiar antes de correr](GUIA_INPUTS.md) "
+           "| ▶️ [Cómo ejecutar](#cómo-ejecutar) | 📚 [Actividades](#actividades) |", "|---|---|---|---|", "",
            "> **Este repositorio solo tiene código y documentación.** Los notebooks suben sin resultados (`nbstripout`) y los datos "
            "(Excel, CSV, parquet, presentaciones, carpetas de entradas y salidas) se quedan en OneDrive (ver `.gitignore`).  ",
            "> En la carpeta de OneDrive están además las versiones con colores (`PORTAL_LOYALTY.html`, `GUIA_INPUTS.html`, `LEEME.html`), "
            "con botones que abren cada notebook en VS Code: abrirlas con doble clic desde el Explorador. No se suben a GitHub porque aquí "
            "se verían como código; esta página y los `.md` tienen la misma información.", "",
            "## 📅 Plan del mes por día hábil", "",
-           "Rojo = ejecución de criticidad alta · celeste = iteración · gris = continuo. El eje es el día hábil del mes (1 a 22).", "",
+           "Rojo = ejecución de criticidad alta · morado/gris = iteración · gris claro = continuo. El eje es el día hábil del mes (1 a 22). "
+           "Los enlaces a los notebooks de cada fila están en el **[ÍNDICE](INDEX.md)**.", "",
            *mermaid_gantt(), "",
            "## Qué cambiar antes de correr", "",
            "👉 **[GUIA_INPUTS.md](GUIA_INPUTS.md)**: por cada proceso, qué Excel dejar (carpeta exacta, nombre, hoja y columnas) y qué línea "
@@ -452,6 +490,7 @@ def readme():
 if __name__ == "__main__":
     (RAIZ / "PORTAL_LOYALTY.html").write_text(portal(), encoding="utf-8")
     (RAIZ / "README.md").write_text(readme(), encoding="utf-8")
+    (RAIZ / "INDEX.md").write_text(index_md(), encoding="utf-8")
     print("OK:", RAIZ / "PORTAL_LOYALTY.html", "y README.md")
     import html_a_md  # version .md (legible en GitHub) de cada LEEME.html y Guia*.html
     for d in html_a_md.convertir_todo():

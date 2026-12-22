@@ -2,7 +2,7 @@
 
 Código y documentación de las actividades de Loyalty: creación de retos, seguimiento diario, medición y grupos acción/control.
 
-| 📅 [Plan del mes](#-plan-del-mes-por-día-hábil) | 📄 [Qué cambiar antes de correr](GUIA_INPUTS.md) | ▶️ [Cómo ejecutar](#cómo-ejecutar) | 📚 [Actividades](#actividades) |
+| 🗂 **[ÍNDICE: plan del mes con enlace a cada notebook](INDEX.md)** | 📄 [Qué cambiar antes de correr](GUIA_INPUTS.md) | ▶️ [Cómo ejecutar](#cómo-ejecutar) | 📚 [Actividades](#actividades) |
 |---|---|---|---|
 
 > **Este repositorio solo tiene código y documentación.** Los notebooks suben sin resultados (`nbstripout`) y los datos (Excel, CSV, parquet, presentaciones, carpetas de entradas y salidas) se quedan en OneDrive (ver `.gitignore`).  
@@ -10,7 +10,7 @@ Código y documentación de las actividades de Loyalty: creación de retos, segu
 
 ## 📅 Plan del mes por día hábil
 
-Rojo = ejecución de criticidad alta · celeste = iteración · gris = continuo. El eje es el día hábil del mes (1 a 22).
+Rojo = ejecución de criticidad alta · morado/gris = iteración · gris claro = continuo. El eje es el día hábil del mes (1 a 22). Los enlaces a los notebooks de cada fila están en el **[ÍNDICE](INDEX.md)**.
 
 ```mermaid
 %%{init: {"gantt": {"leftPadding": 240, "barHeight": 22, "fontSize": 13}}}%%
@@ -19,26 +19,26 @@ gantt
     dateFormat YYYY-MM-DD
     axisFormat %d
     tickInterval 1day
-    section Reto ticket surtido · no parar
+    section 1 · Reto ticket surtido · no parar
     Ejecución · Alexis :crit, 2000-01-01, 1d
-    Iteración :active, 2000-01-02, 1d
-    section Brechas desconexión Insuma
+    Iteración :2000-01-02, 1d
+    section 2 · Brechas desconexión Insuma
     Ejecución · Diego :2000-01-04, 1d
-    section Retos loyalty Insuma
+    section 3 · Retos loyalty Insuma
     Ejecución · Diego :crit, 2000-01-11, 1d
-    Iteración :active, 2000-01-12, 1d
-    section Retos mix aceite Cajamarca
+    Iteración :2000-01-12, 1d
+    section 4 · Retos mix aceite Cajamarca
     Ejecución · Diego :crit, 2000-01-13, 1d
-    Iteración :active, 2000-01-14, 1d
-    section Reto ticket impulso · no parar
+    Iteración :2000-01-14, 1d
+    section 5 · Reto ticket impulso · no parar
     Ejecución · Diego :crit, 2000-01-20, 1d
-    Iteración :active, 2000-01-21, 1d
-    section Reto ticket total · no parar
+    Iteración :2000-01-21, 1d
+    section 6 · Reto ticket total · no parar
     Ejecución · Diego :crit, 2000-01-20, 1d
-    Iteración :active, 2000-01-21, 1d
-    section Seguimiento reto ticket · no parar
+    Iteración :2000-01-21, 1d
+    section 7 · Seguimiento reto ticket · no parar
     producción · CMP y AS · diario · Diego :done, 2000-01-01, 22d
-    section Seguimiento reto mix · no parar
+    section 8 · Seguimiento reto mix · no parar
     activo · CMP y AS · diario · Diego :done, 2000-01-01, 22d
 ```
 
