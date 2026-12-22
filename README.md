@@ -6,7 +6,7 @@ Código y documentación de las actividades de Loyalty: creación de retos, segu
 |---|---|---|---|
 
 > **Este repositorio solo tiene código y documentación.** Los notebooks suben sin resultados (`nbstripout`) y los datos (Excel, CSV, parquet, presentaciones, carpetas de entradas y salidas) se quedan en OneDrive (ver `.gitignore`).  
-> En la carpeta de OneDrive también está [`PORTAL_LOYALTY.html`](PORTAL_LOYALTY.html): la misma información con enlaces que abren cada notebook en VS Code (abrirlo con doble clic desde el Explorador; en GitHub se ve como código).
+> En la carpeta de OneDrive están además las versiones con colores (`PORTAL_LOYALTY.html`, `GUIA_INPUTS.html`, `LEEME.html`), con botones que abren cada notebook en VS Code: abrirlas con doble clic desde el Explorador. No se suben a GitHub porque aquí se verían como código; esta página y los `.md` tienen la misma información.
 
 ## 📅 Plan del mes por día hábil
 

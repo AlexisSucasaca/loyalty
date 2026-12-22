@@ -25,10 +25,9 @@
 
 # --- Reportes HTML de resultados (pueden traer datos de clientes) ---
 # Solo suben las guias y la documentacion.
+# Ningun .html va al repositorio: GitHub los muestra como codigo. Cada pagina tiene su version .md
+# (README.md, GUIA_INPUTS.md, LEEME.md, Guia*.md), que GitHub si muestra. Los .html se quedan en OneDrive.
 *.html
-!LEEME*.html
-!Guia*.html
-!PORTAL_LOYALTY.html
 
 # --- Carpetas de entradas, salidas y corridas ---
 inputs/
