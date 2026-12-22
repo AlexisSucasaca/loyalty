@@ -37,9 +37,27 @@ def _mes(delta):
     return f"{y}-{m:02d}"
 
 
-MES_ACTUAL, MES_SIG = _mes(0), _mes(1)
+# =====================================================================================
+# MES DE LOS RETOS QUE SE ESTAN ARMANDO (lo unico que se cambia aqui)
+#   None = el mes siguiente a hoy. Cuando los retos de ese mes ya se enviaron, poner el siguiente.
+#   22/12/2026: los retos de enero ya se enviaron -> se arman los de febrero.
+#   Si queda en el pasado (<= mes actual), se usa solo el mes siguiente.
+# =====================================================================================
+MES_RETO_OBJETIVO = "2027-02"
+
+MES_ACTUAL, MES_SIG = _mes(0), _mes(1)        # MES_SIG = mes que se va a SEGUIR (seguimiento / medicion)
 MES_SIG_TXT = MESES[int(MES_SIG[5:])]
 MES_ACTUAL_TXT = MESES[int(MES_ACTUAL[5:])]
+RETO = MES_RETO_OBJETIVO if (MES_RETO_OBJETIVO and MES_RETO_OBJETIVO > MES_ACTUAL) else MES_SIG
+RETO_TXT = MESES[int(RETO[5:])]
+_ry, _rm = int(RETO[:4]), int(RETO[5:]) - 1
+RETO_PREVIO = f"{_ry - (_rm == 0)}-{(_rm or 12):02d}"   # mes anterior al reto: cuando se arman Insuma, Marcas y Ticket/Impulso
+RETO_PREVIO_TXT = MESES[int(RETO_PREVIO[5:])]
+
+
+def _mes_menos(aaaamm):
+    y, m = int(aaaamm[:4]), int(aaaamm[5:]) - 1
+    return f"{y - (m == 0)}-{(m or 12):02d}"
 
 e = html.escape
 
@@ -106,12 +124,12 @@ PROCESOS = [
              codigo(f"{SEG}/mes_reto.py", "MES_FORZADO", "None",
                     'None = el mes cambia solo el día 6. Solo para repetir un mes: "AAAA-MM", y volver a None.'),
          ]),
-    dict(clave="reto_surtido", titulo="Reto Surtido", linea="Día a Día", cuando="Día hábil 1 (iteración el 2) · Alexis",
+    dict(clave="reto_surtido", titulo="Reto Surtido", linea="Día a Día", cuando=f"Reto de {RETO_TXT} · día hábil 1 de {RETO_TXT} (iteración el 2) · Alexis",
          notebook="Creacion Retos/diadia/Reto Surtido/metas_surtido_ideal_v14.ipynb",
          intro="Lee el universo de clientes solo de su carpeta <code>inputs/</code>. Todo lo demás sale de BigQuery.",
          pasos=[
-             codigo("Creacion Retos/diadia/Reto Surtido/metas_surtido_ideal_v14.ipynb", "MES_RETO", f'"{MES_SIG}"',
-                    "Mes en que corre el reto"),
+             codigo("Creacion Retos/diadia/Reto Surtido/metas_surtido_ideal_v14.ipynb", "MES_RETO", f'"{RETO}"',
+                    f"Mes del reto que se está armando ({RETO_TXT})"),
              archivo("Creacion Retos/diadia/Reto Surtido/inputs", "Giro_y_DEX_clientes.xlsx", hoja="Clientes",
                      columnas=["Codigo Cliente", "Nombre", "DEX", "Ciudad", "Giro"], exacto=True, opcional=True,
                      que_es="Universo de clientes del reto", cuando="Solo si llega un universo nuevo: reemplazarlo con el MISMO nombre"),
@@ -128,10 +146,10 @@ PROCESOS = [
                      que_es="Lista de los 443 clientes excluidos (acción)", cuando="No se cambia"),
          ]),
     dict(clave="retos_insuma", titulo="Retos loyalty Insuma (Ticket, Mix y Canasta)", linea="Insuma",
-         cuando="Día hábil 11 (iteración el 12) · Diego", notebook="Creacion Retos/insuma/config_retos.py",
+         cuando=f"Reto de {RETO_TXT} · día hábil 11 de {RETO_PREVIO_TXT} (iteración el 12) · Diego", notebook="Creacion Retos/insuma/config_retos.py",
          intro="Un solo archivo de configuración vale para los 5 notebooks de Insuma.",
          pasos=[
-             codigo("Creacion Retos/insuma/config_retos.py", "MES_RETO", f'"{MES_SIG}"', "Mes en que corre el reto"),
+             codigo("Creacion Retos/insuma/config_retos.py", "MES_RETO", f'"{RETO}"', f"Mes del reto que se está armando ({RETO_TXT}); vale para los 5 notebooks"),
              archivo("Creacion Retos/insuma/00_inputs/inscritos", "Inscritos", columnas=["Código Cliente"],
                      que_es="Lista de inscritos de Insuma Puntos", origen="Comercial",
                      cuando="Si llega una lista nueva: dejarla aquí y poner su nombre y hoja abajo", opcional=True),
@@ -139,10 +157,10 @@ PROCESOS = [
              codigo("Creacion Retos/insuma/config_retos.py", "HOJA_INSCRITOS", None, "Hoja de ese Excel"),
          ]),
     dict(clave="reto_marcas", titulo="Retos mix aceite Cajamarca (Reto Marcas)", linea="Día a Día",
-         cuando="Día hábil 13 (iteración el 14) · Diego", notebook="Creacion Retos/diadia/Reto Marcas/Crear_Retos_DiaDia.ipynb",
+         cuando=f"Reto de {RETO_TXT} · día hábil 13 de {RETO_PREVIO_TXT} (iteración el 14) · Diego", notebook="Creacion Retos/diadia/Reto Marcas/Crear_Retos_DiaDia.ipynb",
          intro="Hoy solo Aceites. La historia llega hasta el mes anterior al reto: si ese mes no cerró, el notebook avisa [!].",
          pasos=[
-             codigo("Creacion Retos/diadia/Reto Marcas/Crear_Retos_DiaDia.ipynb", "MES_RETO", f'"{MES_SIG}"', "Mes en que corre el reto"),
+             codigo("Creacion Retos/diadia/Reto Marcas/Crear_Retos_DiaDia.ipynb", "MES_RETO", f'"{RETO}"', f"Mes del reto que se está armando ({RETO_TXT})"),
              archivo("Creacion Retos/diadia", "AVANCE INDICADORES DIADIA + ADECCO.xlsx", hoja="USUARIOS",
                      columnas=["Código de cliente", "DEX", "Nombre", "Estatus"], exacto=True, cada_mes=True,
                      que_es="Clientes del reto (Activo y Preregistro de Rodríguez y MBA)",
@@ -150,9 +168,9 @@ PROCESOS = [
              codigo("Creacion Retos/diadia/Reto Marcas/Crear_Retos_DiaDia.ipynb", "FACTOR_META", None, "Multiplica la meta (hoy se usa 3)"),
          ]),
     dict(clave="reto_ticket_impulso", titulo="Reto ticket total e impulso", linea="Día a Día",
-         cuando="Día hábil 20 (~día 28, iteración el 21) · Diego",
+         cuando=f"Reto de {RETO_TXT} · día hábil 20 de {RETO_PREVIO_TXT} (~día 28, iteración el 21) · Diego",
          notebook=f"{RT}/1_linea_base/Modelo_global_LightGBM_produccion.ipynb",
-         intro=f"Se corre en el mes anterior al reto: corrido en {MES_ACTUAL_TXT} arma el reto de {MES_SIG_TXT}. "
+         intro=f"Se corre en el mes anterior al reto: el reto de {RETO_TXT} se corre en {RETO_PREVIO_TXT} (con {MESES[int(_mes_menos(RETO_PREVIO)[5:])]} cerrado). "
                "La fecha sale sola; lo que siempre se cambia es la lista de clientes.",
          pasos=[
              archivo(f"{RT}/entrada", "clientes_reto.xlsx", hoja="Carga (títulos en la fila 2)", columnas=["Código de cliente", "Mes Objetivo"],
@@ -378,7 +396,7 @@ def guia():
 <title>Qué cambiar antes de correr</title><style>{CSS}</style></head><body>
 <header><div class="wrap"><h1>Qué cambiar antes de correr</h1>
 <p>Para cada proceso de Loyalty: qué Excel dejar, en qué carpeta exacta, con qué hoja y columnas, y qué línea de código cambiar.
-Preparado para el mes de <b>{MES_SIG_TXT} {MES_SIG[:4]}</b>. <a href="PORTAL_LOYALTY.html">← Portal</a></p>
+<br>Retos que se están armando: <b>{RETO_TXT} {RETO[:4]}</b> · Seguimiento y medición: <b>{MES_SIG_TXT} {MES_SIG[:4]}</b>. <a href="PORTAL_LOYALTY.html">← Portal</a></p>
 <div class="leyenda"><span>📄 Excel a dejar</span><span>✏️ Línea de código</span><span>▶️ Script a correr</span>
 <span>⚠ por cambiar: {total['cambiar']}</span><span>● revisar: {total['revisar']}</span><span>✓ listo: {total['ok']}</span></div></div></header>
 <main class="wrap">
