@@ -298,6 +298,9 @@ def portal():
 (clic = se abre en VS Code), qué parámetros cambiar y cómo ejecutarla. Las que dicen <span class="badge b-orq">Orquestador</span> se pueden correr
 juntas desde <a data-rel="orquestador/EJECUTAR_LOYALTY.ipynb">orquestador/EJECUTAR_LOYALTY.ipynb</a>. Cada carpeta tiene además su
 <code>LEEME.html</code> con el detalle de entradas y salidas.</div>
+<div class="info" style="background:#fff8c5;border-color:#eac54f"><b>📄 ¿Qué Excel dejar y qué línea cambiar antes de correr?</b>
+Ver la guía visual <a href="GUIA_INPUTS.html"><b>GUIA_INPUTS.html</b></a>: carpeta exacta, nombre del archivo, hoja, columnas y valor a poner,
+con lo que ya está listo y lo que falta para el próximo mes.</div>
 {gantt()}
 
 <h2 id="ejecutar">Cómo ejecutar: un solo orquestador</h2>
@@ -334,7 +337,8 @@ Al final, una tabla con OK / ERROR / CON ERRORES / NO EJECUTADO y la copia ejecu
 los <code>LEEME.html</code> de cada carpeta, con <code>python orquestador/generar_leeme_carpetas.py</code>.</li>
 </ul>
 """
-    nav = "".join(f'<a href="#{a}">{t}</a>' for a, t in [("plan", "Plan del mes"), ("ejecutar", "Cómo ejecutar"), ("insuma", "Insuma"),
+    nav = '<a href="GUIA_INPUTS.html" style="background:#fff8c5;border-color:#eac54f">📄 Qué cambiar</a>' + "".join(
+        f'<a href="#{a}">{t}</a>' for a, t in [("plan", "Plan del mes"),("ejecutar", "Cómo ejecutar"), ("insuma", "Insuma"),
                                                           ("diadia", "Día a Día"), ("comunes", "Comunes"),
                                                           ("pendientes", "Pendientes"), ("historico", "Histórico")])
     return f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -356,7 +360,9 @@ def readme():
     out = ["# Loyalty 2026 · Insuma Puntos y Día a Día", "",
            "Código y documentación de las actividades de Loyalty: creación de retos, seguimiento diario, medición y grupos acción/control.",
            "El portal con todo el detalle (y enlaces que abren cada notebook en VS Code) es "
-           "[`PORTAL_LOYALTY.html`](PORTAL_LOYALTY.html): abrirlo desde la carpeta de OneDrive.", "",
+           "[`PORTAL_LOYALTY.html`](PORTAL_LOYALTY.html): abrirlo desde la carpeta de OneDrive. "
+           "Qué Excel dejar y qué línea cambiar antes de correr cada proceso: [`GUIA_INPUTS.html`](GUIA_INPUTS.html) "
+           "(se genera con `python orquestador/generar_guia_inputs.py`).", "",
            "> **Este repositorio solo tiene código y documentación.** Los notebooks suben sin resultados (`nbstripout`) y los datos "
            "(Excel, CSV, parquet, presentaciones, carpetas de entradas y salidas) se quedan en OneDrive (ver `.gitignore`).", "",
            "## Cómo ejecutar", "",

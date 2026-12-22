@@ -1,7 +1,7 @@
 # Loyalty 2026 · Insuma Puntos y Día a Día
 
 Código y documentación de las actividades de Loyalty: creación de retos, seguimiento diario, medición y grupos acción/control.
-El portal con todo el detalle (y enlaces que abren cada notebook en VS Code) es [`PORTAL_LOYALTY.html`](PORTAL_LOYALTY.html): abrirlo desde la carpeta de OneDrive.
+El portal con todo el detalle (y enlaces que abren cada notebook en VS Code) es [`PORTAL_LOYALTY.html`](PORTAL_LOYALTY.html): abrirlo desde la carpeta de OneDrive. Qué Excel dejar y qué línea cambiar antes de correr cada proceso: [`GUIA_INPUTS.html`](GUIA_INPUTS.html) (se genera con `python orquestador/generar_guia_inputs.py`).
 
 > **Este repositorio solo tiene código y documentación.** Los notebooks suben sin resultados (`nbstripout`) y los datos (Excel, CSV, parquet, presentaciones, carpetas de entradas y salidas) se quedan en OneDrive (ver `.gitignore`).
 
