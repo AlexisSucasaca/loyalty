@@ -23,13 +23,9 @@ ETAPA_TXT = {"Seguimiento": "Seguimiento diario", "Creacion de retos": "Creació
              "Grupos accion y control": "Grupos acción y control", "Analisis": "Análisis"}
 
 # ------------------------------------------------------------------ contenido que no esta en el catalogo
-CALENDARIO = [  # (cuando, que, clave del orquestador o "")
-    ("Cada día", "Seguimiento diario de retos y envío de los Excel", "seguimiento_diario"),
-    ("Antes del día 6 de cada mes", "Inputs del mes nuevo, plantilla de Categorías (armar_plantilla_insuma.py), copia de surtido_ideal_cia, periodo de segmentación, Looker", ""),
-    ("En el mes anterior al reto", "Reto Ticket e Impulso Día a Día (corrido en diciembre → reto de enero)", "reto_ticket_impulso"),
-    ("Antes de que empiece el reto", "Retos Insuma (MES_RETO en config_retos.py)", "retos_insuma"),
-    ("Desde el día 1 del mes del reto", "Reto Marcas y Reto Surtido Día a Día (necesitan el mes anterior cerrado)", "reto_marcas, reto_surtido"),
-    ("Viernes después del cierre de mes", "Medición de la exclusión Insuma", "medicion_exclusion_insuma"),
+PREPARACION = [  # tareas de preparacion que no estan en el plan del equipo: (cuando, que, clave o "")
+    ("Antes del día 6 de cada mes", "Inputs del mes nuevo del seguimiento, plantilla de Categorías (armar_plantilla_insuma.py), "
+     "copia de surtido_ideal_cia, periodo de segmentación, Looker", "seguimiento_diario"),
 ]
 
 PENDIENTES = [  # (tarea, donde, estado)
@@ -42,8 +38,8 @@ PENDIENTES = [  # (tarea, donde, estado)
     ("Reto Marcas (solo Aceites): versión final con diciembre cerrado", "Creacion Retos", "Desde el 1/1"),
     ("Reto Surtido: correr con MES_RETO=\"2027-01\"", "Creacion Retos", "Desde el 1/1"),
     ("Retos Insuma: MES_RETO=\"2027-01\"", "Creacion Retos", "Ya configurado"),
-    ("Medición Insuma: MES_CIERRE=\"2026-12\", MES_CIERRE_ANTERIOR=\"2026-11\"", "medicion insuma", "En enero"),
-    ("Publicar el repositorio en GitHub (VS Code → Control de código fuente → Publish Branch)", "raíz", "Pendiente"),
+    ("Medición Insuma: MES_CIERRE=\"2026-12\", MES_CIERRE_ANTERIOR=\"2026-11\"", "medicion insuma", "Día hábil 4 de enero"),
+    ("Repositorio privado en GitHub: github.com/darroyoj-alicorp/loyalty", "raíz", "Hecho (21/12)"),
 ]
 
 e = html.escape
@@ -96,6 +92,27 @@ pre{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:12
 .leeme{font-size:13px}
 details>summary{cursor:pointer;color:var(--ac);font-size:14px;margin:6px 0}
 .oculto{display:none}
+.plan{font-size:14px;margin:2px 0 8px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.dot.alta{background:#a40e26} .dot.media{background:#8a5a00}
+.np{display:inline-block;font-size:12px;color:#a40e26;background:#ffebe9;border-radius:6px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.gwrap{overflow-x:auto;border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:10px 0}
+.grow{display:grid;grid-template-columns:minmax(230px,300px) repeat(22,minmax(30px,1fr));min-width:1000px;align-items:stretch}
+.grow>.lab{grid-row:1;grid-column:1;padding:6px 10px 6px 0;font-size:14px;line-height:1.35}
+.grow>.lab a.nom{font-weight:600;color:var(--tx);text-decoration:none} .grow>.lab a.nom:hover{text-decoration:underline}
+.grow>.lab .who{color:var(--mu)} .grow>.lab .lk{font-size:12px} .grow>.lab .lk a{margin-right:8px}
+.grow>.c{grid-row:1;border-left:1px solid var(--bd)} .grow>.c.sem{border-left:1px solid #8c959f}
+.grow>.c.hoy,.ghead .hoy{background:#fff8c5}
+.grow>.blk{grid-row:1;z-index:1;align-self:center;margin:4px 3px;border-radius:7px;text-align:center;font-size:13px;font-weight:600;padding:5px 0}
+.blk.E{background:#ddf4ff;color:#0b5cad} .blk.I{border:1.5px dashed #8c959f;color:#59636e;background:#fff}
+.blk.C{background:var(--grb);color:var(--tx);font-weight:500}
+.ghead{display:grid;grid-template-columns:minmax(230px,300px) repeat(22,minmax(30px,1fr));min-width:1000px;font-size:13px;color:var(--mu)}
+.ghead .s{text-align:center;background:var(--bg);border-radius:8px;margin:0 2px;padding:3px 0;font-weight:600;color:var(--tx)}
+.ghead .d{text-align:center;padding:4px 0;border-bottom:1px solid var(--bd)}
+.grow+.grow{border-top:1px solid var(--grb)}
+.leyenda{font-size:13px;color:var(--mu);display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:6px 0}
+.leyenda .blk{display:inline-block;padding:1px 8px;margin:0 4px 0 0}
+#hoytxt{font-size:15px}
 footer{margin-top:40px;color:var(--mu);font-size:12px;border-top:1px solid var(--bd);padding-top:10px}
 """
 
@@ -115,6 +132,38 @@ JS = r"""
       c.classList.toggle('oculto', t && txt.indexOf(t) < 0);
     });
   });
+
+  // Dia habil de hoy (lunes a viernes sin feriados nacionales de Peru) y que toca segun el plan.
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function feriados(y) {
+    var f = ['01-01','05-01','06-07','06-29','07-23','07-28','07-29','08-06','08-30','10-08','11-01','12-08','12-09','12-25'];
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, g = Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3),
+        h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+        mes = Math.floor((h + l - 7 * m + 114) / 31), dia = ((h + l - 7 * m + 114) % 31) + 1;
+    [-3, -2].forEach(function (o) { var x = new Date(y, mes - 1, dia + o); f.push(pad(x.getMonth() + 1) + '-' + pad(x.getDate())); });
+    return f;
+  }
+  function habil(dt, fer) { var w = dt.getDay(); return w > 0 && w < 6 && fer.indexOf(pad(dt.getMonth() + 1) + '-' + pad(dt.getDate())) < 0; }
+  var hoy = new Date(), fer = feriados(hoy.getFullYear()), n = 0;
+  for (var k = 1; k <= hoy.getDate(); k++) { if (habil(new Date(hoy.getFullYear(), hoy.getMonth(), k), fer)) n++; }
+  var esHabil = habil(hoy, fer), txt = document.getElementById('hoytxt');
+  if (!txt) return;
+  if (esHabil) {
+    document.querySelectorAll('[data-d="' + n + '"]').forEach(function (x) { x.classList.add('hoy'); });
+  }
+  var toca = [], prox = null;
+  document.querySelectorAll('.grow[data-dias]').forEach(function (r) {
+    r.getAttribute('data-dias').split(',').forEach(function (s) {
+      var p = s.split(':'), rg = p[0].split('-'), dd = +rg[0], hh = +rg[1];
+      if (p[1] === 'C') return;
+      if (esHabil && dd <= n && n <= hh) toca.push(r.getAttribute('data-nom') + (p[1] === 'I' ? ' (iteración)' : ''));
+      if (dd > n && (!prox || dd < prox.d)) prox = { d: dd, nom: r.getAttribute('data-nom') };
+    });
+  });
+  var s = esHabil ? '<b>Hoy es el día hábil ' + n + '.</b> ' : '<b>Hoy no es día hábil</b> (van ' + n + ' en el mes). ';
+  s += toca.length ? 'Toca: ' + toca.join(' · ') + '.' : 'Según el plan no toca ningún reto (solo los seguimientos diarios).';
+  if (prox) s += ' Lo siguiente: día hábil ' + prox.d + ' · ' + prox.nom + '.';
+  txt.innerHTML = s;
 })();
 """
 
@@ -124,8 +173,81 @@ def badge_linea(linea):
     return f'<span class="badge {c}">{e(LINEA_TXT[linea])}</span>'
 
 
+TIPO_TXT = {"E": "ejecución", "I": "iteración", "C": "todo el mes"}
+
+
+def dias_txt(p):
+    return ", ".join((f"{d}" if d == h else f"{d}–{h}") + f" ({TIPO_TXT[t]})" if t != "C" else "todo el mes"
+                     for d, h, t in p["dias"])
+
+
+def quien(p):
+    return " · ".join(x for x in [p["responsable"], p["frente"], p["nota"]] if x)
+
+
+def linea_plan(a):
+    filas = catalogo.plan_de_actividad(a["clave"])
+    if not filas:
+        return ""
+    partes = []
+    for p in filas:
+        np_ = '<span class="np">no parar</span>' if p["no_parar"] else ""
+        partes.append(f'<span class="dot {p["criticidad"]}" title="Criticidad {p["criticidad"]}"></span>'
+                      f'<b>{e(p["nombre"])}</b>{np_} — día hábil {e(dias_txt(p))} · {e(quien(p))}')
+    return '<div class="plan"><b>Plan del equipo:</b> ' + " &nbsp;|&nbsp; ".join(partes) + ' · <a href="#plan">ver calendario</a></div>'
+
+
+def gantt():
+    N = catalogo.DIAS_HABILES_MES
+    inicio_sem = {d for _, d, _ in catalogo.SEMANAS}
+    head = '<div class="ghead"><div></div>' + "".join(
+        f'<div class="s" style="grid-column:{d + 1}/{h + 2}">{e(s)}</div>' for s, d, h in catalogo.SEMANAS) + "</div>"
+    head += '<div class="ghead"><div class="d" style="text-align:left">día hábil</div>' + "".join(
+        f'<div class="d" data-d="{k}">{k}</div>' for k in range(1, N + 1)) + "</div>"
+    filas = ""
+    for p in catalogo.PLAN_MENSUAL:
+        destino = catalogo.ALIAS.get(p["claves"][0], [p["claves"][0]])[0] if p["claves"] else ""
+        nom = (f'<a class="nom" href="#{e(destino)}">{e(p["nombre"])}</a>' if destino else f'<span class="nom"><b>{e(p["nombre"])}</b></span>')
+        np_ = '<span class="np">no parar</span>' if p["no_parar"] else ""
+        lks = " ".join(f'<a data-rel="{e(r)}" title="{e(r)}">{e(t)}</a>' for r, t in p["abrir"])
+        orq = " · ".join(f"<code>{e(c)}</code>" for c in p["claves"])
+        extra = (f'<div class="lk">{lks}</div>' if lks else "") + (f'<div class="lk">orquestador: {orq}</div>' if orq else "")
+        if p.get("fuera"):
+            extra += f'<div class="lk who">{e(p["fuera"])}</div>'
+        lab = (f'<div class="lab"><span class="dot {p["criticidad"]}" title="Criticidad {p["criticidad"]}"></span>{nom}{np_} '
+               f'<span class="who">{e(quien(p))}</span>{extra}</div>')
+        celdas = "".join(f'<div class="c{" sem" if k in inicio_sem else ""}" data-d="{k}" style="grid-column:{k + 1}"></div>'
+                         for k in range(1, N + 1))
+        blks = "".join(
+            f'<div class="blk {t}" style="grid-column:{d + 1}/{h + 2}">{e(p.get("texto", "")) if t == "C" else t}</div>'
+            for d, h, t in p["dias"])
+        dias_attr = ",".join(f"{d}-{h}:{t}" for d, h, t in p["dias"])
+        filas += f'<div class="grow" data-nom="{e(p["nombre"])}" data-dias="{dias_attr}">{lab}{celdas}{blks}</div>'
+    leyenda = ('<div class="leyenda"><span><span class="blk E">E</span>Ejecución</span><span><span class="blk I">I</span>Iteración / levantamiento</span>'
+               '<span><span class="blk C">&nbsp;&nbsp;&nbsp;</span>Continuo</span><span><span class="dot alta"></span>Criticidad alta</span>'
+               '<span><span class="dot media"></span>Media</span><span><span class="np">no parar</span>Corre en producción o fecha fija</span></div>')
+    def _nom_backlog(n, k):
+        return f'<a href="#{e(k)}">{e(n)}</a>' if k else e(n)
+    backlog = "".join(f"<tr><td>{_nom_backlog(n, k)}</td><td>{e(d)}</td><td>{e(s)}</td></tr>"
+                      for n, d, s, k in catalogo.BACKLOG)
+    prep = "".join(f"<tr><td><b>{e(c)}</b></td><td>{e(q)}</td><td>{f'<code>{e(k)}</code>' if k else '—'}</td></tr>"
+                   for c, q, k in PREPARACION)
+    return f"""
+<h2 id="plan">Plan del mes por día hábil</h2>
+<p id="hoytxt"></p>
+<p class="cuando">Sección Loyalty del calendario del equipo. Clic en el nombre = va a la tarjeta de la actividad; los enlaces de abajo abren cada notebook en VS Code.
+El día hábil de hoy se calcula de lunes a viernes sin feriados nacionales.</p>
+{leyenda}
+<div class="gwrap">{head}{filas}</div>
+<h3 class="etapa">Preparación</h3>
+<table><tr><th>Cuándo</th><th>Qué</th><th>Clave en el orquestador</th></tr>{prep}</table>
+<h3 class="etapa">Backlog Loyalty (sin fecha)</h3>
+<table><tr><th>Actividad</th><th>Detalle</th><th>Estado</th></tr>{backlog}</table>
+"""
+
+
 def tarjeta(a):
-    clase = {"Insuma": "l-Insuma", "Dia a Dia": "l-Dia"}.get(a["linea"], "l-Ambas")
+    clase ={"Insuma": "l-Insuma", "Dia a Dia": "l-Dia"}.get(a["linea"], "l-Ambas")
     orq = (f'<span class="badge b-orq">Orquestador: {e(a["clave"])}</span>' if a["ejecutar"]
            else '<span class="badge b-man">Se corre a mano</span>')
     nbs = "".join(
@@ -148,7 +270,7 @@ def tarjeta(a):
     leeme = f'<div class="leeme">Detalle de la carpeta: <a href="{ruta_url(a["carpeta"].split("/")[0])}/LEEME.html">{e(a["carpeta"].split("/")[0])}/LEEME.html</a></div>'
     return (f'<div class="card {clase}" id="{e(a["clave"])}"><h4>{e(a["nombre"])}</h4>'
             f'<div class="meta">{badge_linea(a["linea"])}<span class="badge b-frec">{e(a["frecuencia"])}</span>{orq}</div>'
-            f'<div>{e(a["que_hace"])}</div><div class="cuando"><b>Cuándo:</b> {e(a["cuando"])}</div>'
+            f'<div>{e(a["que_hace"])}</div><div class="cuando"><b>Cuándo:</b> {e(a["cuando"])}</div>{linea_plan(a)}'
             f'<ol class="nbs">{nbs}</ol>{params}{avisos}{como}{leeme}</div>')
 
 
@@ -168,7 +290,6 @@ def portal():
         f"<td>{e(a['frecuencia'])}</td><td>{len(a['ejecutar'])}</td></tr>"
         for a in catalogo.ACTIVIDADES if a["ejecutar"])
     atajos = " · ".join(f"<code>{e(k)}</code> = {', '.join(v)}" for k, v in catalogo.ALIAS.items())
-    cal = "".join(f"<tr><td><b>{e(c)}</b></td><td>{e(q)}</td><td>{f'<code>{e(k)}</code>' if k else '—'}</td></tr>" for c, q, k in CALENDARIO)
     pend = "".join(f"<tr><td>{e(t)}</td><td>{e(d)}</td><td>{e(s)}</td></tr>" for t, d, s in PENDIENTES)
     hist = "".join(f'<div class="card"><h4><a href="{ruta_url(c)}/LEEME.html">{e(n)}</a></h4><div>{e(t)}</div></div>'
                    for c, n, t in catalogo.HISTORICO)
@@ -177,6 +298,7 @@ def portal():
 (clic = se abre en VS Code), qué parámetros cambiar y cómo ejecutarla. Las que dicen <span class="badge b-orq">Orquestador</span> se pueden correr
 juntas desde <a data-rel="orquestador/EJECUTAR_LOYALTY.ipynb">orquestador/EJECUTAR_LOYALTY.ipynb</a>. Cada carpeta tiene además su
 <code>LEEME.html</code> con el detalle de entradas y salidas.</div>
+{gantt()}
 
 <h2 id="ejecutar">Cómo ejecutar: un solo orquestador</h2>
 <ol>
@@ -195,9 +317,6 @@ Al final, una tabla con OK / ERROR / CON ERRORES / NO EJECUTADO y la copia ejecu
 {seccion("Día a Día", "diadia", ["Dia a Dia"])}
 {seccion("Comunes a Insuma y Día a Día", "comunes", ["Insuma y Dia a Dia"])}
 
-<h2 id="calendario">Calendario</h2>
-<table><tr><th>Cuándo</th><th>Qué</th><th>Clave en el orquestador</th></tr>{cal}</table>
-
 <h2 id="pendientes">Pendientes para enero 2027</h2>
 <table><tr><th>Tarea</th><th>Dónde</th><th>Estado</th></tr>{pend}</table>
 
@@ -215,8 +334,8 @@ Al final, una tabla con OK / ERROR / CON ERRORES / NO EJECUTADO y la copia ejecu
 los <code>LEEME.html</code> de cada carpeta, con <code>python orquestador/generar_leeme_carpetas.py</code>.</li>
 </ul>
 """
-    nav = "".join(f'<a href="#{a}">{t}</a>' for a, t in [("ejecutar", "Cómo ejecutar"), ("insuma", "Insuma"), ("diadia", "Día a Día"),
-                                                          ("comunes", "Comunes"), ("calendario", "Calendario"),
+    nav = "".join(f'<a href="#{a}">{t}</a>' for a, t in [("plan", "Plan del mes"), ("ejecutar", "Cómo ejecutar"), ("insuma", "Insuma"),
+                                                          ("diadia", "Día a Día"), ("comunes", "Comunes"),
                                                           ("pendientes", "Pendientes"), ("historico", "Histórico")])
     return f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Loyalty 2026 · Portal de actividades</title><style>{CSS}</style></head><body>
@@ -261,8 +380,16 @@ def readme():
             if a["avisos"]:
                 out += [""] + [f"> ⚠ {av}  " for av in a["avisos"]]
             out += ["", f"Detalle: {md_link(a['carpeta'].split('/')[0] + '/LEEME.html', a['carpeta'].split('/')[0] + '/LEEME.html')}", ""]
-    out += ["## Calendario", "", "| Cuándo | Qué | Clave |", "|---|---|---|"]
-    out += [f"| {c} | {q} | {('`' + k + '`') if k else '—'} |" for c, q, k in CALENDARIO]
+    out += ["## Plan del mes por día hábil", "",
+            "Sección Loyalty del calendario del equipo (E = ejecución, I = iteración).", "",
+            "| Día hábil | Actividad | Responsable | Criticidad | No parar | Notebooks | Orquestador |", "|---|---|---|---|---|---|---|"]
+    for p in catalogo.PLAN_MENSUAL:
+        nbs = ", ".join(md_link(r, t) for r, t in p["abrir"]) or p.get("fuera", "—")
+        out.append(f"| {dias_txt(p)} | {p['nombre']} | {quien(p)} | {p['criticidad']} | {'sí' if p['no_parar'] else ''} | {nbs} | "
+                   + (", ".join(f"`{c}`" for c in p["claves"]) or "—") + " |")
+    out += ["", "| Preparación | Qué | Clave |", "|---|---|---|"]
+    out += [f"| {c} | {q} | {('`' + k + '`') if k else '—'} |" for c, q, k in PREPARACION]
+    out += ["", "**Backlog Loyalty (sin fecha):** " + " · ".join(f"{n} ({d}; {s})" for n, d, s, _ in catalogo.BACKLOG), ""]
     out += ["", "## Estructura", "", "```",
             "Loyalty/",
             "├── PORTAL_LOYALTY.html         portal de actividades (abrir en el navegador)",

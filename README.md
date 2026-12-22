@@ -81,7 +81,7 @@ Detalle: [Creacion Retos/LEEME.html](Creacion%20Retos/LEEME.html)
 
 Brecha (pp) de compras entre los 443 clientes a los que se les quitó el descuento digital en mayo 2026 (acción) y clientes parecidos que lo siguieron teniendo (control), con pares congelados de corrida_202609.
 
-**Cuándo:** El viernes después del cierre de mes.
+**Cuándo:** Día hábil 4 del mes (Brechas desconexión Insuma en el plan del equipo), con el mes anterior ya cerrado.
 
 | # | Notebook | Qué hace |
 |---|---|---|
@@ -245,16 +245,27 @@ Mide con el sell out qué clientes ya cumplieron su reto y deja los Excel para C
 
 Detalle: [seguimiento diario retos/LEEME.html](seguimiento%20diario%20retos/LEEME.html)
 
-## Calendario
+## Plan del mes por día hábil
 
-| Cuándo | Qué | Clave |
+Sección Loyalty del calendario del equipo (E = ejecución, I = iteración).
+
+| Día hábil | Actividad | Responsable | Criticidad | No parar | Notebooks | Orquestador |
+|---|---|---|---|---|---|---|
+| 1 (ejecución), 2 (iteración) | Reto ticket surtido | Alexis · 1er hábil | alta | sí | [Metas surtido v14](Creacion%20Retos/diadia/Reto%20Surtido/metas_surtido_ideal_v14.ipynb) | `reto_surtido` |
+| 4 (ejecución) | Brechas desconexión Insuma | Diego · AS | media |  | [Exclusión Insuma](medicion%20insuma/exclusion_insuma_baseline_nov26_sandbox%20%281%29.ipynb) | `medicion_exclusion_insuma` |
+| 11 (ejecución), 12 (iteración) | Retos loyalty Insuma | Diego · AS | alta |  | [config (MES_RETO)](Creacion%20Retos/insuma/config_retos.py), [Ticket 1](Creacion%20Retos/insuma/01_reto_ticket/01_tendencia_clientes.ipynb), [Ticket 2](Creacion%20Retos/insuma/01_reto_ticket/02_reto_ticket_objetivo.ipynb), [Mix](Creacion%20Retos/insuma/02_reto_mix/reto_mix_mba_fuerzadex.ipynb), [Árboles](Creacion%20Retos/insuma/02_reto_mix/reto_mix_arboles_bases.ipynb), [Canasta](Creacion%20Retos/insuma/03_reto_canasta/reto_canasta_cross_selling.ipynb) | `retos_insuma` |
+| 13 (ejecución), 14 (iteración) | Retos mix aceite Cajamarca | Diego | alta |  | [Reto Marcas](Creacion%20Retos/diadia/Reto%20Marcas/Crear_Retos_DiaDia.ipynb) | `reto_marcas` |
+| 20 (ejecución), 21 (iteración) | Reto ticket impulso | Diego · día 28 | alta | sí | [TimesFM](Creacion%20Retos/diadia/Reto%20Ticket/RETO_TICKET_IMPULSO/3_reto_impulso/1_TimesFM_impulso.ipynb), [Exigencia impulso](Creacion%20Retos/diadia/Reto%20Ticket/RETO_TICKET_IMPULSO/3_reto_impulso/2_Reto_exigencia_impulso.ipynb), [Reto final](Creacion%20Retos/diadia/Reto%20Ticket/RETO_TICKET_IMPULSO/4_reto_final/Reto_final.ipynb) | `reto_ticket_impulso` |
+| 20 (ejecución), 21 (iteración) | Reto ticket total | Diego · día 28 | alta | sí | [Línea base](Creacion%20Retos/diadia/Reto%20Ticket/RETO_TICKET_IMPULSO/1_linea_base/Modelo_global_LightGBM_produccion.ipynb), [Base cliente](Creacion%20Retos/diadia/Reto%20Ticket/RETO_TICKET_IMPULSO/2_reto_ticket/1_Base_cliente.ipynb), [Exigencia v6](Creacion%20Retos/diadia/Reto%20Ticket/RETO_TICKET_IMPULSO/2_reto_ticket/2_Reto_exigencia_v6.ipynb) | `reto_ticket_impulso` |
+| todo el mes | Seguimiento reto ticket | Diego · MLOps | media | sí | Corre en producción (repositorio de MLOps); no está en esta carpeta. | — |
+| todo el mes | Seguimiento reto mix | Diego · activo | media | sí | [Orquestador del seguimiento](seguimiento%20diario%20retos/EJECUTAR_SEGUIMIENTOS_DIARIOS.ipynb) | `seguimiento_diario` |
+
+| Preparación | Qué | Clave |
 |---|---|---|
-| Cada día | Seguimiento diario de retos y envío de los Excel | `seguimiento_diario` |
-| Antes del día 6 de cada mes | Inputs del mes nuevo, plantilla de Categorías (armar_plantilla_insuma.py), copia de surtido_ideal_cia, periodo de segmentación, Looker | — |
-| En el mes anterior al reto | Reto Ticket e Impulso Día a Día (corrido en diciembre → reto de enero) | `reto_ticket_impulso` |
-| Antes de que empiece el reto | Retos Insuma (MES_RETO en config_retos.py) | `retos_insuma` |
-| Desde el día 1 del mes del reto | Reto Marcas y Reto Surtido Día a Día (necesitan el mes anterior cerrado) | `reto_marcas, reto_surtido` |
-| Viernes después del cierre de mes | Medición de la exclusión Insuma | `medicion_exclusion_insuma` |
+| Antes del día 6 de cada mes | Inputs del mes nuevo del seguimiento, plantilla de Categorías (armar_plantilla_insuma.py), copia de surtido_ideal_cia, periodo de segmentación, Looker | `seguimiento_diario` |
+
+**Backlog Loyalty (sin fecha):** Grupos acción y control Huancayo (Loyalty / CMP · Alexis · 1 d +2 · crit. media; En iteración u on going) · Despliegue y validación modelo reto ticket (Loyalty / CMP · Alexis · 3 d · crit. alta · on going; En iteración u on going) · Digitalización CPB (Loyalty / CMP · Alexis · ejecución de retos; Por iniciar) · Incrementalidad retos Aforza (Loyalty / CMP · Jessi · diagnóstico y marco metodológico; Por iniciar)
+
 
 ## Estructura
 
@@ -277,4 +288,4 @@ Loyalty/
 - Para trabajar con el repositorio: `pip install nbstripout` y, dentro de la carpeta, `nbstripout --install --attributes .gitattributes` (así los notebooks nunca suben con resultados).
 - El seguimiento diario necesita la carpeta de Iris en el OneDrive de quien lo corre (o `LOYALTY_IRIS`).
 
-_Generado el 21/12/2026 con `python orquestador/generar_portal.py` desde `orquestador/catalogo.py`._
+_Generado el 22/12/2026 con `python orquestador/generar_portal.py` desde `orquestador/catalogo.py`._
